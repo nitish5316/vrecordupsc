@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Practice</title>
+<style>
+:root{
+  --bg:#0f1a2e; --panel:#17233d; --line:#2a3a5c; --text:#e8edf7; --mute:#93a1bd;
+  --accent:#6f8cff; --good:#4fc08d; --bad:#ff6b6b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:22px;margin:8px 0 16px}
+h2{font-size:17px;margin:0 0 10px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:block;color:var(--mute);font-size:14px;margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1a2e;color:var(--text);font:inherit}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;color:var(--text);background:#22325a;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#0b1226;font-weight:600}
+button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}
+.grow{flex:1 1 auto!important}
+video,audio{width:100%;border-radius:12px;background:#000;margin-top:10px}
+audio{background:transparent}
+.hidden{display:none!important}
+.status{color:var(--mute);font-size:14px;margin-top:8px;min-height:20px}
+.status.err{color:var(--bad)}
+.status.ok{color:var(--good)}
+.timer{font-variant-numeric:tabular-nums;font-size:20px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.take{border-top:1px solid var(--line);padding:12px 0}
+.take:first-child{border-top:0}
+.take .meta{color:var(--mute);font-size:13px}
+.bar{height:6px;background:#0f1a2e;border-radius:4px;overflow:hidden;margin-top:8px}
+.bar>div{height:100%;width:0;background:var(--accent)}
+small{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Interview practice</h1>
+
+  <!-- One-time setup -->
+  <section id="setup" class="hidden">
+    <h2>One-time setup</h2>
+    <label for="cid">Google OAuth client ID</label>
+    <input id="cid" type="text" placeholder="1234567890-abc.apps.googleusercontent.com" autocomplete="off">
+    <div class="row" style="margin-top:12px">
+      <button class="primary" id="saveCid">Save</button>
+    </div>
+    <div class="status">Saved only in this browser.</div>
+  </section>
+
+  <!-- Sign in -->
+  <section id="signin" class="hidden">
+    <h2>Sign in</h2>
+    <p style="margin:0 0 12px;color:var(--mute)">Your takes are saved in a private “Interview Practice” folder in your Google Drive. This page can only see files it creates.</p>
+    <div class="row">
+      <button class="primary" id="signinBtn">Sign in with Google</button>
+      <button id="resetCid">Change client ID</button>
+    </div>
+    <div class="status" id="signinStatus"></div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="hidden">
+    <section>
+      <h2>Record</h2>
+      <label for="question">Question</label>
+      <textarea id="question" placeholder="Type the question you are answering"></textarea>
+
+      <div class="row" style="margin-top:12px">
+        <div class="grow">
+          <label for="mode" style="margin-top:0">Mode</label>
+          <select id="mode">
+            <option value="video">Video + audio</option>
+            <option value="audio">Audio only</option>
+          </select>
+        </div>
+        <div class="grow">
+          <label for="quality" style="margin-top:0">Video quality</label>
+          <select id="quality">
+            <option value="480">480p (small files)</option>
+            <option value="720">720p</option>
+          </select>
+        </div>
+        <div class="grow">
+          <label for="facing" style="margin-top:0">Camera</label>
+          <select id="facing">
+            <option value="user">Front</option>
+            <option value="environment">Back</option>
+          </select>
+        </div>
+      </div>
+
+      <video id="live" class="hidden" playsinline muted></video>
+      <audio id="liveAudio" class="hidden"></audio>
+
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="startBtn">Start recording</button>
+        <button id="stopBtn" class="danger" disabled>Stop</button>
+        <span class="timer hidden" id="timer"><span class="dot"></span><span id="timerText">0:00</span></span>
+      </div>
+
+      <div id="review" class="hidden">
+        <video id="reviewVideo" controls playsinline class="hidden"></video>
+        <audio id="reviewAudio" controls class="hidden"></audio>
+        <label for="note">Notes for this take</label>
+        <textarea id="note" placeholder="What to work on"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="primary" id="uploadBtn">Save to Drive</button>
+          <button id="discardBtn" class="danger">Discard</button>
+        </div>
+        <div class="bar hidden" id="bar"><div id="barFill"></div></div>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2 class="grow" style="margin:0">My takes</h2>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+      <div id="player" class="hidden">
+        <video id="playVideo" controls playsinline class="hidden"></video>
+        <audio id="playAudio" controls class="hidden"></audio>
+        <div class="status" id="playStatus"></div>
+      </div>
+      <div id="list"><small>Nothing yet.</small></div>
+    </section>
+
+    <div class="row"><button id="signoutBtn">Sign out</button></div>
+  </div>
+</main>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+  const SCOPE = 'https://www.googleapis.com/auth/drive.file';
+  const FOLDER_NAME = 'Interview Practice';
+  // Optional: paste your client ID here to skip the setup screen.
+  const HARDCODED_CLIENT_ID = '';
+
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+    del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  let clientId = HARDCODED_CLIENT_ID || store.get('ip_cid') || '';
+  let token = null, tokenExp = 0, tokenClient = null, folderId = null;
+  let stream = null, recorder = null, chunks = [], blob = null, blobMime = '', startTs = 0, tick = null;
+  let playUrl = null, reviewUrl = null;
+
+  function show(id, on){ $(id).classList.toggle('hidden', !on); }
+  function setStatus(msg, cls, el){ const s = $(el || 'status'); s.textContent = msg || ''; s.className = 'status' + (cls ? ' ' + cls : ''); }
+
+  function route(){
+    show('setup', !clientId);
+    show('signin', !!clientId && !token);
+    show('app', !!token);
+  }
+
+  // ---------- Auth ----------
+  function initTokenClient(){
+    if(!clientId || !window.google || !google.accounts) return false;
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: clientId,
+      scope: SCOPE,
+      callback: resp => {
+        if(resp.error){ setStatus('Sign-in failed: ' + resp.error, 'err', 'signinStatus'); route(); return; }
+        token = resp.access_token;
+        tokenExp = Date.now() + (resp.expires_in - 60) * 1000;
+        store.set('ip_signed', '1');
+        route();
+        loadTakes();
+      },
+      error_callback: e => { setStatus('Sign-in was cancelled or blocked (' + (e.type || 'error') + ').', 'err', 'signinStatus'); }
+    });
+    return true;
+  }
+
+  function waitForGoogle(cb){
+    const t = setInterval(() => { if(window.google && google.accounts){ clearInterval(t); cb(); } }, 150);
+  }
+
+  function ensureToken(){
+    return new Promise((resolve, reject) => {
+      if(token && Date.now() < tokenExp) return resolve(token);
+      if(!tokenClient) return reject(new Error('Not ready'));
+      const prev = tokenClient.callback;
+      tokenClient.callback = resp => {
+        tokenClient.callback = prev;
+        if(resp.error) return reject(new Error(resp.error));
+        token = resp.access_token; tokenExp = Date.now() + (resp.expires_in - 60) * 1000;
+        resolve(token);
+      };
+      tokenClient.requestAccessToken({ prompt: '' });
+    });
+  }
+
+  async function api(url, opts){
+    await ensureToken();
+    opts = opts || {};
+    opts.headers = Object.assign({ Authorization: 'Bearer ' + token }, opts.headers || {});
+    const r = await fetch(url, opts);
+    if(!r.ok){
+      let msg = r.status + ' ' + r.statusText;
+      try{ const j = await r.json(); if(j.error && j.error.message) msg = j.error.message; }catch(e){}
+      throw new Error(msg);
+    }
+    return r;
+  }
+
+  // ---------- Drive ----------
+  async function getFolder(){
+    if(folderId) return folderId;
+    const q = encodeURIComponent("name='" + FOLDER_NAME + "' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+    const r = await api('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id)&spaces=drive');
+    const j = await r.json();
+    if(j.files && j.files.length){ folderId = j.files[0].id; return folderId; }
+    const c = await api('https://www.googleapis.com/drive/v3/files?fields=id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
+    });
+    folderId = (await c.json()).id;
+    return folderId;
+  }
+
+  function uploadResumable(file, metadata, onProgress){
+    return new Promise(async (resolve, reject) => {
+      try{
+        const init = await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': file.type || 'application/octet-stream' },
+          body: JSON.stringify(metadata)
+        });
+        const loc = init.headers.get('Location');
+        if(!loc) throw new Error('No upload location returned');
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', loc);
+        xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+        xhr.upload.onprogress = e => { if(e.lengthComputable) onProgress(e.loaded / e.total); };
+        xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve(JSON.parse(xhr.responseText)) : reject(new Error('Upload failed (' + xhr.status + ')'));
+        xhr.onerror = () => reject(new Error('Network error during upload'));
+        xhr.send(file);
+      }catch(e){ reject(e); }
+    });
+  }
+
+  // ---------- Recording ----------
+  function pickMime(isVideo){
+    const opts = isVideo
+      ? ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']
+      : ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+    for(const m of opts){ if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; }
+    return '';
+  }
+
+  function fmt(s){ s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+
+  async function startRec(){
+    clearReview();
+    setStatus('');
+    const isVideo = $('mode').value === 'video';
+    const h = parseInt($('quality').value, 10);
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true },
+        video: isVideo ? { facingMode: $('facing').value, height: { ideal: h }, width: { ideal: Math.round(h * 16 / 9) } } : false
+      });
+    }catch(e){
+      setStatus('Could not open the ' + (isVideo ? 'camera and microphone' : 'microphone') + '. Allow access in your browser settings and try again.', 'err');
+      return;
+    }
+    const mime = pickMime(isVideo);
+    const bitrate = isVideo ? (h === 720 ? 1800000 : 800000) : 64000;
+    try{
+      recorder = new MediaRecorder(stream, Object.assign(mime ? { mimeType: mime } : {}, isVideo ? { videoBitsPerSecond: bitrate, audioBitsPerSecond: 96000 } : { audioBitsPerSecond: bitrate }));
+    }catch(e){
+      setStatus('This browser cannot record in the chosen mode.', 'err');
+      stopTracks(); return;
+    }
+    chunks = [];
+    recorder.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = onStopped;
+    recorder.start(1000);
+
+    if(isVideo){
+      const v = $('live'); v.srcObject = stream; v.classList.remove('hidden'); v.play().catch(()=>{});
+    }
+    startTs = Date.now();
+    show('timer', true);
+    tick = setInterval(() => { $('timerText').textContent = fmt((Date.now() - startTs) / 1000); }, 500);
+    $('startBtn').disabled = true; $('stopBtn').disabled = false;
+    ['mode','quality','facing'].forEach(i => $(i).disabled = true);
+  }
+
+  function stopTracks(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
+
+  function stopRec(){ if(recorder && recorder.state !== 'inactive') recorder.stop(); }
+
+  function onStopped(){
+    clearInterval(tick); show('timer', false);
+    stopTracks();
+    const isVideo = $('mode').value === 'video';
+    $('live').srcObject = null; show('live', false);
+    blobMime = recorder.mimeType || (isVideo ? 'video/webm' : 'audio/webm');
+    blob = new Blob(chunks, { type: blobMime });
+    reviewUrl = URL.createObjectURL(blob);
+    const rv = isVideo ? $('reviewVideo') : $('reviewAudio');
+    show('reviewVideo', isVideo); show('reviewAudio', !isVideo);
+    rv.src = reviewUrl;
+    show('review', true);
+    $('startBtn').disabled = false; $('stopBtn').disabled = true;
+    ['mode','quality','facing'].forEach(i => $(i).disabled = false);
+    setStatus('Recorded ' + fmt((Date.now() - startTs) / 1000) + ' (' + (blob.size / 1048576).toFixed(1) + ' MB). Watch it, then save or discard.');
+  }
+
+  function clearReview(){
+    if(reviewUrl){ URL.revokeObjectURL(reviewUrl); reviewUrl = null; }
+    blob = null; chunks = [];
+    $('reviewVideo').removeAttribute('src'); $('reviewAudio').removeAttribute('src');
+    $('note').value = '';
+    show('review', false); show('bar', false); $('barFill').style.width = '0';
+  }
+
+  async function upload(){
+    if(!blob) return;
+    $('uploadBtn').disabled = true; $('discardBtn').disabled = true;
+    show('bar', true); setStatus('Uploading…');
+    try{
+      const parent = await getFolder();
+      const isVideo = blobMime.startsWith('video');
+      const ext = blobMime.includes('mp4') ? (isVideo ? 'mp4' : 'm4a') : blobMime.includes('ogg') ? 'ogg' : 'webm';
+      const stamp = new Date().toISOString().slice(0,16).replace('T',' ').replace(':','-');
+      const q = $('question').value.trim();
+      await uploadResumable(blob, {
+        name: stamp + (isVideo ? ' video' : ' audio') + '.' + ext,
+        parents: [parent],
+        description: $('note').value.trim(),
+        appProperties: { question: q.slice(0, 120), duration: String(Math.round((Date.now() - startTs) / 1000)) }
+      }, p => { $('barFill').style.width = Math.round(p * 100) + '%'; });
+      setStatus('Saved to Drive.', 'ok');
+      clearReview();
+      loadTakes();
+    }catch(e){
+      setStatus('Upload failed: ' + e.message + '. Your recording is still here; try again.', 'err');
+    }finally{
+      $('uploadBtn').disabled = false; $('discardBtn').disabled = false;
+    }
+  }
+
+  // ---------- Takes list & playback ----------
+  function esc(s){ return String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  async function loadTakes(){
+    try{
+      const parent = await getFolder();
+      const q = encodeURIComponent("'" + parent + "' in parents and trashed=false");
+      const r = await api('https://www.googleapis.com/drive/v3/files?q=' + q + '&orderBy=createdTime desc&pageSize=100&fields=files(id,name,mimeType,size,createdTime,description,appProperties)');
+      const files = (await r.json()).files || [];
+      const list = $('list');
+      if(!files.length){ list.innerHTML = '<small>Nothing yet.</small>'; return; }
+      list.innerHTML = files.map(f => {
+        const ap = f.appProperties || {};
+        const mb = f.size ? (f.size / 1048576).toFixed(1) + ' MB' : '';
+        const dur = ap.duration ? fmt(+ap.duration) : '';
+        return '<div class="take" data-id="' + f.id + '" data-mime="' + esc(f.mimeType) + '">' +
+          '<div><strong>' + esc(ap.question || f.name) + '</strong></div>' +
+          '<div class="meta">' + esc(new Date(f.createdTime).toLocaleString()) + (dur ? ' · ' + dur : '') + (mb ? ' · ' + mb : '') + '</div>' +
+          '<label>Notes</label><textarea class="tnote">' + esc(f.description) + '</textarea>' +
+          '<div class="row" style="margin-top:8px">' +
+          '<button class="primary play">Play</button><button class="savenote">Save notes</button><button class="danger del">Delete</button></div>' +
+        '</div>';
+      }).join('');
+    }catch(e){
+      $('list').innerHTML = '<small style="color:var(--bad)">Could not load takes: ' + esc(e.message) + '</small>';
+    }
+  }
+
+  async function play(id, mime){
+    show('player', true);
+    setStatus('Loading…', '', 'playStatus');
+    try{
+      const r = await api('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media');
+      const b = await r.blob();
+      if(playUrl) URL.revokeObjectURL(playUrl);
+      playUrl = URL.createObjectURL(b);
+      const isVideo = (mime || '').startsWith('video');
+      const el = isVideo ? $('playVideo') : $('playAudio');
+      $('playVideo').pause(); $('playAudio').pause();
+      show('playVideo', isVideo); show('playAudio', !isVideo);
+      el.src = playUrl; el.play().catch(()=>{});
+      setStatus('', '', 'playStatus');
+      $('player').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }catch(e){
+      setStatus('Could not load: ' + e.message, 'err', 'playStatus');
+    }
+  }
+
+  // ---------- Events ----------
+  $('saveCid').onclick = () => {
+    const v = $('cid').value.trim();
+    if(!v) return;
+    clientId = v; store.set('ip_cid', v);
+    waitForGoogle(() => { initTokenClient(); route(); });
+    route();
+  };
+  $('resetCid').onclick = () => { store.del('ip_cid'); clientId = HARDCODED_CLIENT_ID; $('cid').value = ''; route(); };
+  $('signinBtn').onclick = () => {
+    if(!tokenClient && !initTokenClient()){ setStatus('Google sign-in is still loading. Try again in a moment.', 'err', 'signinStatus'); return; }
+    tokenClient.requestAccessToken({ prompt: store.get('ip_signed') ? '' : 'consent' });
+  };
+  $('signoutBtn').onclick = () => {
+    if(token && window.google) google.accounts.oauth2.revoke(token, () => {});
+    token = null; folderId = null; store.del('ip_signed');
+    $('list').innerHTML = '<small>Nothing yet.</small>'; show('player', false);
+    route();
+  };
+  $('startBtn').onclick = startRec;
+  $('stopBtn').onclick = stopRec;
+  $('discardBtn').onclick = () => { clearReview(); setStatus(''); };
+  $('uploadBtn').onclick = upload;
+  $('refreshBtn').onclick = loadTakes;
+  $('mode').onchange = () => { $('quality').disabled = $('facing').disabled = $('mode').value === 'audio'; };
+
+  $('list').addEventListener('click', async e => {
+    const take = e.target.closest('.take'); if(!take) return;
+    const id = take.dataset.id;
+    if(e.target.classList.contains('play')) play(id, take.dataset.mime);
+    if(e.target.classList.contains('savenote')){
+      try{
+        await api('https://www.googleapis.com/drive/v3/files/' + id, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ description: take.querySelector('.tnote').value })
+        });
+        e.target.textContent = 'Saved'; setTimeout(() => e.target.textContent = 'Save notes', 1200);
+      }catch(err){ alert('Could not save notes: ' + err.message); }
+    }
+    if(e.target.classList.contains('del')){
+      if(!confirm('Delete this take from Drive?')) return;
+      try{
+        await api('https://www.googleapis.com/drive/v3/files/' + id, { method: 'DELETE' });
+        take.remove();
+      }catch(err){ alert('Could not delete: ' + err.message); }
+    }
+  });
+
+  // ---------- Boot ----------
+  route();
+  if(clientId){
+    waitForGoogle(() => {
+      initTokenClient();
+      // Try a silent sign-in if the user signed in before.
+      if(store.get('ip_signed') && tokenClient){
+        tokenClient.requestAccessToken({ prompt: '' });
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
