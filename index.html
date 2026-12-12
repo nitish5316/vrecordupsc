@@ -3,139 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interview Practice</title>
+<title>Interview practice</title>
 <style>
 :root{
   --bg:#0f1a2e; --panel:#17233d; --line:#2a3a5c; --text:#e8edf7; --mute:#93a1bd;
-  --accent:#6f8cff; --good:#4fc08d; --bad:#ff6b6b;
+  --accent:#6f8cff; --good:#4fc08d; --bad:#ff6b6b; --warn:#f2b84b;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 16px 80px}
-h1{font-size:22px;margin:8px 0 16px}
+main{max-width:680px;margin:0 auto;padding:12px 14px 80px}
+h1{font-size:20px;margin:6px 0 2px}
 h2{font-size:17px;margin:0 0 10px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
-label{display:block;color:var(--mute);font-size:14px;margin:10px 0 4px}
-input[type=text],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1a2e;color:var(--text);font:inherit}
+h3{font-size:15px;margin:14px 0 6px;color:var(--mute);font-weight:600}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;color:var(--mute);font-size:13px;margin:10px 0 4px}
+input[type=text],input[type=password],input[type=time],input[type=number],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1a2e;color:var(--text);font:inherit}
 textarea{min-height:70px;resize:vertical}
-button{font:inherit;color:var(--text);background:#22325a;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button{font:inherit;color:var(--text);background:#22325a;border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}
 button.primary{background:var(--accent);border-color:var(--accent);color:#0b1226;font-weight:600}
 button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+button.on{background:var(--accent);border-color:var(--accent);color:#0b1226}
 button:disabled{opacity:.5;cursor:not-allowed}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:0 0 auto}
-.grow{flex:1 1 auto!important}
-video,audio{width:100%;border-radius:12px;background:#000;margin-top:10px}
-audio{background:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 140px}
 .hidden{display:none!important}
 .status{color:var(--mute);font-size:14px;margin-top:8px;min-height:20px}
-.status.err{color:var(--bad)}
-.status.ok{color:var(--good)}
-.timer{font-variant-numeric:tabular-nums;font-size:20px}
+.status.err{color:var(--bad)} .status.ok{color:var(--good)}
+.mute{color:var(--mute)} small{color:var(--mute)}
+video,audio{width:100%;border-radius:12px;background:#000;margin-top:10px}
+audio{background:transparent}
+.pre{white-space:pre-wrap;background:#0f1a2e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+/* header + tabs */
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{background:#1d2d50;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{flex:1;padding:8px 4px;font-size:14px}
+/* question */
+.qbox{font-size:19px;line-height:1.4;margin:6px 0 4px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:0 6px;margin-right:6px}
+/* live */
+.big{font-size:44px;font-variant-numeric:tabular-nums;font-weight:700;line-height:1.1}
+.big.warn{color:var(--warn)} .big.over{color:var(--bad)}
+.meter{position:relative;height:10px;border-radius:6px;margin:6px 0 2px;background:linear-gradient(90deg,var(--warn) 0 31%,var(--good) 31% 62.5%,var(--bad) 62.5% 100%)}
+.meter i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;left:0;transition:left .4s}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){.dot{animation:none}}
-.take{border-top:1px solid var(--line);padding:12px 0}
-.take:first-child{border-top:0}
-.take .meta{color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.meter i{transition:none}}
 .bar{height:6px;background:#0f1a2e;border-radius:4px;overflow:hidden;margin-top:8px}
 .bar>div{height:100%;width:0;background:var(--accent)}
-small{color:var(--mute)}
+/* ratings */
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
+.rbtns{display:flex;gap:4px}
+.rbtns button{padding:5px 11px}
+/* takes */
+.grp{border-top:1px solid var(--line);padding:12px 0}
+.grp:first-child{border-top:0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{text-align:left;padding:4px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+.nrow{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.nrow button.t{padding:2px 8px;flex:0 0 auto}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat div{background:#0f1a2e;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:22px}
 </style>
 </head>
 <body>
 <main>
-  <h1>Interview practice</h1>
+  <div class="top">
+    <div><h1>Interview practice</h1></div>
+  </div>
 
   <!-- Sign in -->
   <section id="signin" class="hidden">
     <h2>Sign in</h2>
     <p style="margin:0 0 12px;color:var(--mute)">Your takes are saved in a private “Interview Practice” folder in your Google Drive. This page can only see files it creates.</p>
-    <div class="row">
-      <button class="primary" id="signinBtn">Sign in with Google</button>
-    </div>
+    <div class="row"><button class="primary" id="signinBtn">Sign in with Google</button></div>
     <div class="status" id="signinStatus"></div>
   </section>
 
-  <!-- App -->
   <div id="app" class="hidden">
-    <section>
-      <h2>Record</h2>
-      <label for="question">Question</label>
-      <textarea id="question" placeholder="Type the question you are answering"></textarea>
+    <div class="chips" id="chips"></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="practice" class="on">Practice</button>
+      <button data-tab="takes">Takes</button>
+      <button data-tab="progress">Progress</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
 
-      <div class="row" style="margin-top:12px">
-        <div class="grow">
-          <label for="mode" style="margin-top:0">Mode</label>
-          <select id="mode">
-            <option value="video">Video + audio</option>
-            <option value="audio">Audio only</option>
-          </select>
+    <!-- ===== PRACTICE ===== -->
+    <div id="tab-practice">
+      <section id="noQ" class="hidden">
+        <h2>Load your DAF questions</h2>
+        <p class="mute" style="margin:0 0 8px">One time: open Settings, then Import questions.</p>
+        <button class="primary" id="goImport">Go to Import</button>
+      </section>
+
+      <section id="qSection">
+        <h2>Question</h2>
+        <div id="qMeta" class="mute" style="font-size:13px"></div>
+        <div class="qbox" id="qText">Pick a question below.</div>
+        <div class="row" style="margin-top:8px">
+          <button id="randBtn" class="primary">Random</button>
+          <button id="nextBtn">Next</button>
+          <button id="retryBtn">Retry same</button>
         </div>
-        <div class="grow">
-          <label for="quality" style="margin-top:0">Video quality</label>
-          <select id="quality">
-            <option value="480">480p (small files)</option>
-            <option value="720">720p</option>
-          </select>
+        <div class="row">
+          <div class="grow"><label for="secSel">Section</label><select id="secSel"></select></div>
+          <div class="grow"><label for="qSel">Question (✓ = practised)</label><select id="qSel"></select></div>
         </div>
-        <div class="grow">
-          <label for="facing" style="margin-top:0">Camera</label>
-          <select id="facing">
-            <option value="user">Front</option>
-            <option value="environment">Back</option>
-          </select>
+        <label for="customQ">Or type your own question</label>
+        <div class="row"><input id="customQ" type="text" class="grow" placeholder="Any question"><button id="customBtn">Use</button></div>
+      </section>
+
+      <section>
+        <h2>Record</h2>
+        <div class="row">
+          <div class="grow"><label for="limit">Answer time</label>
+            <select id="limit"><option value="90">90 seconds</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option><option value="0">No limit</option></select></div>
+          <div class="grow"><label for="alert">At 10 s left</label>
+            <select id="alert"><option value="vib">Vibrate</option><option value="beep">Beep</option><option value="off">Off</option></select></div>
+          <div class="grow"><label for="auto">At time up</label>
+            <select id="auto"><option value="0">Keep recording</option><option value="1">Stop automatically</option></select></div>
         </div>
-      </div>
+        <div class="row">
+          <div class="grow"><label for="mode">Mode</label><select id="mode"><option value="video">Video + audio</option><option value="audio">Audio only</option></select></div>
+          <div class="grow"><label for="quality">Video quality</label><select id="quality"><option value="480">480p (small)</option><option value="720">720p</option></select></div>
+          <div class="grow"><label for="facing">Camera</label><select id="facing"><option value="user">Front</option><option value="environment">Back</option></select></div>
+          <div class="grow"><label for="lang">Speech-to-text</label><select id="lang"><option value="en-IN">English (India)</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi</option><option value="off">Off</option></select></div>
+        </div>
 
-      <video id="live" class="hidden" playsinline muted></video>
-      <audio id="liveAudio" class="hidden"></audio>
+        <video id="live" class="hidden" playsinline muted></video>
 
-      <div class="row" style="margin-top:12px">
-        <button class="primary" id="startBtn">Start recording</button>
-        <button id="stopBtn" class="danger" disabled>Stop</button>
-        <span class="timer hidden" id="timer"><span class="dot"></span><span id="timerText">0:00</span></span>
-      </div>
+        <div id="livePanel" class="hidden" style="margin-top:10px">
+          <div class="big" id="clock"><span class="dot"></span><span id="clockText">0:00</span></div>
+          <div class="row" style="margin-top:6px">
+            <span class="chip" id="fillChip">Fillers: 0</span>
+            <span class="chip" id="paceChip">Pace: —</span>
+            <span class="chip" id="wordChip">Words: 0</span>
+          </div>
+          <div class="meter" aria-hidden="true"><i id="paceMark"></i></div>
+          <small id="paceHint">Aim for 110 to 160 words per minute.</small>
+          <div class="status" id="liveText"></div>
+        </div>
 
-      <div id="review" class="hidden">
-        <video id="reviewVideo" controls playsinline class="hidden"></video>
-        <audio id="reviewAudio" controls class="hidden"></audio>
-        <label for="note">Notes for this take</label>
-        <textarea id="note" placeholder="What to work on"></textarea>
         <div class="row" style="margin-top:12px">
-          <button class="primary" id="uploadBtn">Save to Drive</button>
-          <button id="discardBtn" class="danger">Discard</button>
+          <button class="primary" id="startBtn">Start recording</button>
+          <button id="stopBtn" class="danger" disabled>Stop</button>
         </div>
-        <div class="bar hidden" id="bar"><div id="barFill"></div></div>
-      </div>
-      <div class="status" id="status"></div>
-    </section>
 
-    <section>
-      <div class="row">
-        <h2 class="grow" style="margin:0">My takes</h2>
-        <button id="refreshBtn">Refresh</button>
-      </div>
-      <div id="player" class="hidden">
-        <video id="playVideo" controls playsinline class="hidden"></video>
-        <audio id="playAudio" controls class="hidden"></audio>
-        <div class="status" id="playStatus"></div>
-      </div>
-      <div id="list"><small>Nothing yet.</small></div>
-    </section>
+        <div id="review" class="hidden">
+          <video id="reviewVideo" controls playsinline class="hidden"></video>
+          <audio id="reviewAudio" controls class="hidden"></audio>
+          <h3>Rate this take</h3>
+          <div id="rateNew"></div>
+          <label for="transcript">Transcript (you can correct it)</label>
+          <textarea id="transcript" style="min-height:110px" placeholder="Your spoken answer appears here after you stop"></textarea>
+          <div class="status" id="stats"></div>
+          <label for="note">Note for this take</label>
+          <textarea id="note" placeholder="What to work on"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="primary" id="uploadBtn">Save to Drive</button>
+            <button id="fuBtn">Save + board follow-up</button>
+            <button id="fbBtn">AI feedback</button>
+            <button id="discardBtn" class="danger">Discard</button>
+          </div>
+          <div class="bar hidden" id="bar"><div id="barFill"></div></div>
+        </div>
+        <div class="status" id="status"></div>
+      </section>
 
-    <div class="row"><button id="signoutBtn">Sign out</button></div>
+      <section id="fbBox" class="hidden">
+        <h2>AI feedback</h2>
+        <div class="status" id="fbMsg"></div>
+        <div class="pre hidden" id="fbText"></div>
+      </section>
+    </div>
+
+    <!-- ===== TAKES ===== -->
+    <div id="tab-takes" class="hidden">
+      <section id="detail" class="hidden">
+        <h2 id="dTitle"></h2>
+        <div class="mute" id="dMeta" style="font-size:13px"></div>
+        <video id="dVideo" controls playsinline class="hidden"></video>
+        <audio id="dAudio" controls class="hidden"></audio>
+        <div class="row" style="margin-top:8px" id="speeds"></div>
+        <h3>Ratings</h3><div id="dRate"></div>
+        <h3>Notes with timestamps</h3>
+        <div class="row"><input id="dNoteIn" type="text" class="grow" placeholder="Note for the current moment"><button id="dNoteAdd">Add at <span id="dNoteT">0:00</span></button></div>
+        <div id="dNotes"></div>
+        <h3>Transcript</h3><div class="pre" id="dTrans"></div>
+        <div class="row" style="margin-top:10px">
+          <button id="dFb">AI feedback</button>
+          <button id="dRetry" class="primary">Retry this question</button>
+          <button id="dDel" class="danger">Delete take</button>
+        </div>
+        <div class="status" id="dStatus"></div>
+        <div class="pre hidden" id="dFbOut" style="margin-top:8px"></div>
+      </section>
+      <section>
+        <div class="row"><h2 class="grow" style="margin:0">My takes</h2><button id="refreshBtn">Refresh</button></div>
+        <div id="list"><small>Nothing yet.</small></div>
+      </section>
+    </div>
+
+    <!-- ===== PROGRESS ===== -->
+    <div id="tab-progress" class="hidden">
+      <section><h2>Overview</h2><div class="stat" id="pStats"></div><div class="status" id="pPlan"></div></section>
+      <section><h2>Average score by day</h2><div id="chartScore"></div></section>
+      <section><h2>Filler words per 100 words</h2><div id="chartFill"></div></section>
+      <section><h2>Speaking pace (words per minute)</h2><div id="chartPace"></div></section>
+    </div>
+
+    <!-- ===== SETTINGS ===== -->
+    <div id="tab-settings" class="hidden">
+      <section>
+        <h2>Import questions</h2>
+        <p class="mute" style="margin:0 0 6px;font-size:14px">Open your DAF Google Doc, select all, copy, and paste below. Or choose a .txt export. Saved to your Drive, not to GitHub.</p>
+        <input type="file" id="qFile" accept=".txt,.md,text/plain">
+        <label for="qPaste">Or paste the text here</label>
+        <textarea id="qPaste" style="min-height:90px"></textarea>
+        <div class="row" style="margin-top:10px"><button class="primary" id="qImport">Import</button></div>
+        <div class="status" id="qStatus"></div>
+      </section>
+      <section>
+        <h2>AI feedback (free Gemini key)</h2>
+        <p class="mute" style="margin:0 0 6px;font-size:14px">Get a free key at aistudio.google.com/apikey and paste it once. It stays only in this browser. Without a key, the page copies a prompt for you to paste into Claude.</p>
+        <label for="gkey">Gemini API key</label>
+        <input id="gkey" type="password" autocomplete="off" placeholder="AIza...">
+        <label for="gmodel">Model</label>
+        <input id="gmodel" type="text" placeholder="gemini-3.5-flash-lite">
+        <div class="row" style="margin-top:10px"><button class="primary" id="gsave">Save</button><button id="gtest">Test</button></div>
+        <div class="status" id="gStatus"></div>
+      </section>
+      <section>
+        <h2>Daily plan</h2>
+        <label for="goal">Answers per day (goal)</label>
+        <input id="goal" type="number" min="1" max="50">
+        <label for="remTime">Reminder time</label>
+        <input id="remTime" type="time" value="20:00">
+        <div class="row" style="margin-top:10px"><button id="calBtn" class="primary">Add daily reminder to Google Calendar</button></div>
+        <div class="status">Repeats every day until 10 January 2027.</div>
+      </section>
+      <section>
+        <div class="row"><button id="signoutBtn">Sign out</button></div>
+      </section>
+    </div>
   </div>
 </main>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function(){
+  // ===================== CONFIG =====================
+  const CLIENT_ID = '659164679949-0lsetu58glghsdf6h9n6hht0b61l7tte.apps.googleusercontent.com';
   const SCOPE = 'https://www.googleapis.com/auth/drive.file';
   const FOLDER_NAME = 'Interview Practice';
-  // PASTE YOUR GOOGLE CLIENT ID BETWEEN THE QUOTES (one time, before uploading to GitHub):
-  const CLIENT_ID = '659164679949-0lsetu58glghsdf6h9n6hht0b61l7tte.apps.googleusercontent.com';
+  const INTERVIEW = new Date(2027, 0, 13);
+  const PRACTICE_END = new Date(2027, 0, 10);
+  const FALLBACK_FU = [
+    'Can you give one specific example from your own experience?',
+    'What is the strongest argument against your view?',
+    'How would you implement this on the ground, with limited resources?',
+    'What risks do you see, and how would you manage them?',
+    'Why do you say so? What evidence supports it?',
+    'If you were the District Magistrate, what would you do first?',
+    'Who would oppose this, and how would you handle them?'
+  ];
 
   const $ = id => document.getElementById(id);
   const store = {
@@ -143,45 +279,37 @@ small{color:var(--mute)}
     set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
     del(k){ try{ localStorage.removeItem(k); }catch(e){} }
   };
-
-  const clientId = CLIENT_ID.indexOf('PASTE_') === 0 ? '' : CLIENT_ID;
-  let token = null, tokenExp = 0, tokenClient = null, folderId = null;
-  let stream = null, recorder = null, chunks = [], blob = null, blobMime = '', startTs = 0, tick = null;
-  let playUrl = null, reviewUrl = null;
-
-  function show(id, on){ $(id).classList.toggle('hidden', !on); }
+  const show = (id,on) => $(id).classList.toggle('hidden', !on);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
   function setStatus(msg, cls, el){ const s = $(el || 'status'); s.textContent = msg || ''; s.className = 'status' + (cls ? ' ' + cls : ''); }
+  function hash(str){ let h = 5381; for(let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  const dayKey = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const clean = s => String(s || '').replace(/\*\*/g, '').replace(/^#+\s*/gm, '');
 
-  function route(){
-    show('signin', !token);
-    $('signinBtn').disabled = !clientId;
-    if(!clientId) setStatus('Client ID is missing. Open index.html, paste it into CLIENT_ID near the top of the script, and upload again.', 'err', 'signinStatus');
-    show('app', !!token);
-  }
+  // ===================== STATE =====================
+  let token = null, tokenExp = 0, tokenClient = null, folderId = null;
+  const state = { qs: [], section: 'all', cur: null, takes: [], metaIds: {}, qFileId: null, detail: null, detailMeta: null };
+  let stream = null, recorder = null, chunks = [], blob = null, blobMime = '', startTs = 0, tick = null;
+  let sr = null, srWant = false, finalText = '', interimText = '', recDur = 0, samples = [], alerted = {};
+  let reviewUrl = null, curStamp = '', savedStamp = '', curFu = null, audioCtx = null, playUrl = null;
+  let newRating = [0,0,0];
 
-  // ---------- Auth ----------
+  // ===================== AUTH =====================
   function initTokenClient(){
-    if(!clientId || !window.google || !google.accounts) return false;
+    if(!window.google || !google.accounts) return false;
     tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: clientId,
-      scope: SCOPE,
+      client_id: CLIENT_ID, scope: SCOPE,
       callback: resp => {
         if(resp.error){ setStatus('Sign-in failed: ' + resp.error, 'err', 'signinStatus'); route(); return; }
-        token = resp.access_token;
-        tokenExp = Date.now() + (resp.expires_in - 60) * 1000;
-        store.set('ip_signed', '1');
-        route();
-        loadTakes();
+        token = resp.access_token; tokenExp = Date.now() + (resp.expires_in - 60) * 1000;
+        store.set('ip_signed', '1'); route(); refresh();
       },
-      error_callback: e => { setStatus('Sign-in was cancelled or blocked (' + (e.type || 'error') + ').', 'err', 'signinStatus'); }
+      error_callback: e => setStatus('Sign-in was cancelled or blocked (' + (e.type || 'error') + ').', 'err', 'signinStatus')
     });
     return true;
   }
-
-  function waitForGoogle(cb){
-    const t = setInterval(() => { if(window.google && google.accounts){ clearInterval(t); cb(); } }, 150);
-  }
-
+  function waitForGoogle(cb){ const t = setInterval(() => { if(window.google && google.accounts){ clearInterval(t); cb(); } }, 150); }
   function ensureToken(){
     return new Promise((resolve, reject) => {
       if(token && Date.now() < tokenExp) return resolve(token);
@@ -190,13 +318,11 @@ small{color:var(--mute)}
       tokenClient.callback = resp => {
         tokenClient.callback = prev;
         if(resp.error) return reject(new Error(resp.error));
-        token = resp.access_token; tokenExp = Date.now() + (resp.expires_in - 60) * 1000;
-        resolve(token);
+        token = resp.access_token; tokenExp = Date.now() + (resp.expires_in - 60) * 1000; resolve(token);
       };
       tokenClient.requestAccessToken({ prompt: '' });
     });
   }
-
   async function api(url, opts){
     await ensureToken();
     opts = opts || {};
@@ -209,98 +335,347 @@ small{color:var(--mute)}
     }
     return r;
   }
+  function route(){
+    show('signin', !token); show('app', !!token);
+  }
 
-  // ---------- Drive ----------
+  // ===================== DRIVE =====================
+  const DRIVE = 'https://www.googleapis.com/drive/v3/files';
   async function getFolder(){
     if(folderId) return folderId;
     const q = encodeURIComponent("name='" + FOLDER_NAME + "' and mimeType='application/vnd.google-apps.folder' and trashed=false");
-    const r = await api('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id)&spaces=drive');
-    const j = await r.json();
+    const j = await (await api(DRIVE + '?q=' + q + '&fields=files(id)&spaces=drive')).json();
     if(j.files && j.files.length){ folderId = j.files[0].id; return folderId; }
-    const c = await api('https://www.googleapis.com/drive/v3/files?fields=id', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
-    });
-    folderId = (await c.json()).id;
-    return folderId;
+    const c = await api(DRIVE + '?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' }) });
+    folderId = (await c.json()).id; return folderId;
   }
-
+  async function listAll(){
+    const parent = await getFolder();
+    const q = encodeURIComponent("'" + parent + "' in parents and trashed=false");
+    let out = [], pageToken = '';
+    do{
+      const j = await (await api(DRIVE + '?q=' + q + '&orderBy=createdTime desc&pageSize=1000&fields=nextPageToken,files(id,name,mimeType,size,createdTime,appProperties)' + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : ''))).json();
+      out = out.concat(j.files || []); pageToken = j.nextPageToken || '';
+    }while(pageToken);
+    return out;
+  }
   function uploadResumable(file, metadata, onProgress){
     return new Promise(async (resolve, reject) => {
       try{
         const init = await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': file.type || 'application/octet-stream' },
+          headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': (file.type || 'application/octet-stream').split(';')[0] },
           body: JSON.stringify(metadata)
         });
         const loc = init.headers.get('Location');
         if(!loc) throw new Error('No upload location returned');
         const xhr = new XMLHttpRequest();
         xhr.open('PUT', loc);
-        xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
-        xhr.upload.onprogress = e => { if(e.lengthComputable) onProgress(e.loaded / e.total); };
+        xhr.setRequestHeader('Content-Type', (file.type || 'application/octet-stream').split(';')[0]);
+        xhr.upload.onprogress = e => { if(e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
         xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve(JSON.parse(xhr.responseText)) : reject(new Error('Upload failed (' + xhr.status + ')'));
         xhr.onerror = () => reject(new Error('Network error during upload'));
         xhr.send(file);
       }catch(e){ reject(e); }
     });
   }
+  async function updateJson(fileId, obj){
+    await api('https://www.googleapis.com/upload/drive/v3/files/' + fileId + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
+  }
+  async function patchProps(fileId, props){
+    await api(DRIVE + '/' + fileId, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ appProperties: props }) });
+  }
+  async function readJson(fileId){ return (await api(DRIVE + '/' + fileId + '?alt=media')).json(); }
 
-  // ---------- Recording ----------
+  // ===================== QUESTIONS =====================
+  function parseQuestions(text){
+    const lines = String(text).replace(/\r/g, '').split('\n')
+      .map(l => l.replace(/\\/g, '').replace(/^[#\s*]+/, '').replace(/\*+/g, '').trim()).filter(Boolean);
+    const items = []; let sec = '', sub = '';
+    for(const l of lines){
+      if(/^(DAF Question Set|FreshLens)/i.test(l)) continue;
+      const m = l.match(/^(\d+)[.)]\s*(.*)$/);
+      const body = m ? m[2].trim() : l;
+      if(!body) continue;
+      const isQ = /[?.!'"’”]$/.test(body) || body.length > 110;
+      if(!isQ){
+        if(m){ sec = body; sub = ''; } else { sub = body; if(!sec) sec = body; }
+        continue;
+      }
+      if(!sec) continue;
+      items.push({ id: hash(body), sec: sec, sub: sub, q: body });
+    }
+    const seen = new Set();
+    return items.filter(x => seen.has(x.id) ? false : (seen.add(x.id), true));
+  }
+  function sections(){ const a = []; state.qs.forEach(x => { if(a.indexOf(x.sec) < 0) a.push(x.sec); }); return a; }
+  const practicedIds = () => new Set(state.takes.filter(t => t.kind === 'main').map(t => t.qid));
+  const filtered = () => state.qs.filter(x => state.section === 'all' || x.sec === state.section);
+
+  function renderQuestionUI(){
+    const has = state.qs.length > 0;
+    show('noQ', !has);
+    const secSel = $('secSel'), qSel = $('qSel');
+    const secs = sections();
+    secSel.innerHTML = '<option value="all">All sections (' + state.qs.length + ')</option>' +
+      secs.map(s => '<option value="' + esc(s) + '"' + (s === state.section ? ' selected' : '') + '>' + esc(s) + ' (' + state.qs.filter(x => x.sec === s).length + ')</option>').join('');
+    if(state.section !== 'all' && secs.indexOf(state.section) < 0) state.section = 'all';
+    secSel.value = state.section;
+    const done = practicedIds();
+    qSel.innerHTML = filtered().map(x => '<option value="' + x.id + '">' + (done.has(x.id) ? '✓ ' : '') + esc(x.q.length > 80 ? x.q.slice(0, 80) + '…' : x.q) + '</option>').join('');
+    if(state.cur && filtered().some(x => x.id === state.cur.id)) qSel.value = state.cur.id;
+    renderCur();
+  }
+  function renderCur(){
+    const c = state.cur;
+    if(!c){ $('qText').textContent = state.qs.length ? 'Pick or randomise a question.' : 'Type your own question below, or import your DAF questions in Settings.'; $('qMeta').innerHTML = ''; return; }
+    const n = state.takes.filter(t => t.qid === c.id).length;
+    $('qText').textContent = c.q;
+    $('qMeta').innerHTML = (c.kind === 'fu' ? '<span class="tag">Board follow-up</span>' : '') + esc([c.sec, c.sub].filter(Boolean).join(' › ')) + (n ? ' · attempts so far: ' + n : '');
+  }
+  function setCur(item, kind, parent){
+    state.cur = { id: item.id, q: item.q, sec: item.sec || '', sub: item.sub || '', kind: kind || 'main', parent: parent || '' };
+    renderQuestionUI();
+  }
+  function randomQ(){
+    const f = filtered(); if(!f.length) return null;
+    const p = practicedIds(); const fresh = f.filter(x => !p.has(x.id));
+    const pool = fresh.length ? fresh : f; return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function nextQ(){
+    const f = filtered(); if(!f.length) return null;
+    const i = f.findIndex(x => state.cur && x.id === state.cur.id);
+    return f[(i + 1) % f.length];
+  }
+
+  async function importQuestions(text){
+    const items = parseQuestions(text);
+    if(items.length < 3){ setStatus('Could not find questions in that text. Paste the full DAF question set.', 'err', 'qStatus'); return; }
+    setStatus('Saving ' + items.length + ' questions…', '', 'qStatus');
+    await saveQuestionItems(items, true);
+  }
+  async function saveQuestionItems(items, verbose){
+    const payload = { v: 1, items: items };
+    try{
+      if(state.qFileId){ await updateJson(state.qFileId, payload); }
+      else{
+        const parent = await getFolder();
+        const r = await uploadResumable(new Blob([JSON.stringify(payload)], { type: 'application/json' }), { name: 'questions.json', parents: [parent], appProperties: { kind: 'questions' } });
+        state.qFileId = r.id;
+      }
+      state.qs = items; store.set('ip_q', JSON.stringify(payload));
+      state.section = 'all'; if(!state.cur) state.cur = null;
+      renderQuestionUI(); renderAll();
+      if(verbose) setStatus('Imported ' + items.length + ' questions in ' + sections().length + ' sections.', 'ok', 'qStatus');
+    }catch(e){ if(verbose) setStatus('Could not save: ' + e.message, 'err', 'qStatus'); }
+  }
+
+  // ===================== LOAD / REFRESH =====================
+  const overall = s => (s && s.length === 3 && s.every(v => v > 0)) ? (s[0] + s[1] + s[2]) / 3 : null;
+  async function refresh(){
+    try{
+      const files = await listAll();
+      state.takes = files.filter(f => /^(video|audio)\//.test(f.mimeType)).map(f => {
+        const a = f.appProperties || {};
+        const sc = a.s ? a.s.split(',').map(Number) : null;
+        return { id: f.id, mime: f.mimeType, created: new Date(f.createdTime), stamp: a.take || '', q: a.q || f.name, qid: a.qid || hash(a.q || f.name), kind: a.kind === 'fu' ? 'fu' : 'main', dur: +a.dur || 0, wpm: +a.wpm || 0, fl: +a.fl || 0, words: +a.w || 0, scores: sc, size: +f.size || 0 };
+      });
+      state.metaIds = {};
+      files.forEach(f => { const a = f.appProperties || {}; if(a.kind === 'meta' && a.take) state.metaIds[a.take] = f.id; if(a.kind === 'questions') state.qFileId = f.id; });
+      if(state.qFileId){
+        try{ const j = await readJson(state.qFileId); if(j && j.items){ state.qs = j.items; store.set('ip_q', JSON.stringify(j)); } }catch(e){}
+      }else{
+        const cached = store.get('ip_q');
+        if(cached){ try{ const j = JSON.parse(cached); if(j.items && j.items.length) { state.qs = j.items; saveQuestionItems(j.items, false); } }catch(e){} }
+      }
+      renderAll(); renderQuestionUI();
+    }catch(e){
+      $('list').innerHTML = '<small style="color:var(--bad)">Could not load: ' + esc(e.message) + '</small>';
+    }
+  }
+  function renderAll(){ renderChips(); renderTakes(); renderProgress(); renderCur(); }
+
+  // ===================== STATS / STREAK =====================
+  function dayMap(){
+    const m = {};
+    state.takes.forEach(t => {
+      const k = dayKey(t.created); const o = m[k] || (m[k] = { n: 0, ss: 0, sn: 0, fl: 0, w: 0, wpmS: 0, wpmN: 0 });
+      o.n++; const ov = overall(t.scores); if(ov){ o.ss += ov; o.sn++; }
+      o.fl += t.fl; o.w += t.words; if(t.wpm){ o.wpmS += t.wpm; o.wpmN++; }
+    });
+    return m;
+  }
+  function streaks(m){
+    const days = new Set(Object.keys(m));
+    let cur = 0; const d = new Date(); d.setHours(0,0,0,0);
+    if(!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+    while(days.has(dayKey(d))){ cur++; d.setDate(d.getDate() - 1); }
+    let best = 0, run = 0, prev = null;
+    [...days].sort().forEach(k => { const dt = new Date(k + 'T00:00:00'); run = (prev && Math.round((dt - prev) / 86400000) === 1) ? run + 1 : 1; best = Math.max(best, run); prev = dt; });
+    return { cur: cur, best: best };
+  }
+  function plan(){
+    const today = new Date(); today.setHours(0,0,0,0);
+    const daysToInterview = Math.max(0, Math.ceil((INTERVIEW - today) / 86400000));
+    const practiceDays = Math.max(0, Math.round((PRACTICE_END - today) / 86400000) + 1);
+    const covered = state.qs.filter(x => practicedIds().has(x.id)).length;
+    const remaining = Math.max(0, state.qs.length - covered);
+    const perDay = practiceDays ? Math.ceil(remaining / practiceDays) : remaining;
+    return { daysToInterview, practiceDays, covered, remaining, perDay };
+  }
+  function renderChips(){
+    const m = dayMap(), st = streaks(m), p = plan(), goal = +store.get('ip_goal') || 6;
+    const today = (m[dayKey(new Date())] || { n: 0 }).n;
+    $('chips').innerHTML =
+      '<span class="chip">' + p.daysToInterview + ' days to interview</span>' +
+      '<span class="chip">Streak: ' + st.cur + ' day' + (st.cur === 1 ? '' : 's') + '</span>' +
+      '<span class="chip">Today: ' + today + ' / ' + goal + '</span>';
+  }
+  function lineChart(pts, min, max, fmtY){
+    if(!pts.length) return '<small>Not enough data yet.</small>';
+    const W = 320, H = 130, pl = 30, pr = 8, pt = 8, pb = 20, n = pts.length;
+    const x = i => n === 1 ? (pl + W - pr) / 2 : pl + (W - pl - pr) * i / (n - 1);
+    const y = v => pt + (H - pt - pb) * (1 - (v - min) / ((max - min) || 1));
+    let g = '';
+    for(let k = 0; k <= 4; k++){ const v = min + (max - min) * k / 4; g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="#2a3a5c"/><text x="' + (pl - 4) + '" y="' + (y(v) + 3).toFixed(1) + '" text-anchor="end" font-size="9" fill="#93a1bd">' + (fmtY ? fmtY(v) : Math.round(v * 10) / 10) + '</text>'; }
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.y).toFixed(1)).join(' ');
+    const dots = pts.map((p, i) => '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.y).toFixed(1) + '" r="3" fill="#6f8cff"/>').join('');
+    const labs = pts.map((p, i) => (i === 0 || i === n - 1 || n <= 7) ? '<text x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="#93a1bd">' + p.x + '</text>' : '').join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img">' + g + '<path d="' + path + '" fill="none" stroke="#6f8cff" stroke-width="2"/>' + dots + labs + '</svg>';
+  }
+  function renderProgress(){
+    const m = dayMap(), st = streaks(m), p = plan(), goal = +store.get('ip_goal') || 6;
+    const rated = state.takes.map(t => overall(t.scores)).filter(Boolean);
+    const avg = rated.length ? (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1) : '—';
+    const today = (m[dayKey(new Date())] || { n: 0 }).n;
+    $('pStats').innerHTML =
+      '<div><b>' + st.cur + '</b>day streak (best ' + st.best + ')</div>' +
+      '<div><b>' + today + ' / ' + goal + '</b>answers today</div>' +
+      '<div><b>' + state.takes.length + '</b>takes in total</div>' +
+      '<div><b>' + avg + '</b>average score (of 5)</div>' +
+      '<div><b>' + p.covered + ' / ' + state.qs.length + '</b>questions covered</div>' +
+      '<div><b>' + p.daysToInterview + '</b>days to interview</div>';
+    $('pPlan').textContent = state.qs.length ? ('To cover every question once by 10 January, answer about ' + p.perDay + ' new question' + (p.perDay === 1 ? '' : 's') + ' a day (' + p.remaining + ' left, ' + p.practiceDays + ' practice days).') : '';
+    const keys = Object.keys(m).sort().slice(-21);
+    const lab = k => { const d = new Date(k + 'T00:00:00'); return d.getDate() + '/' + (d.getMonth() + 1); };
+    $('chartScore').innerHTML = lineChart(keys.filter(k => m[k].sn).map(k => ({ x: lab(k), y: m[k].ss / m[k].sn })), 1, 5);
+    const fk = keys.filter(k => m[k].w >= 30);
+    $('chartFill').innerHTML = lineChart(fk.map(k => ({ x: lab(k), y: m[k].fl / m[k].w * 100 })), 0, Math.max(5, Math.ceil(Math.max.apply(null, fk.map(k => m[k].fl / m[k].w * 100).concat([0])))), v => Math.round(v));
+    const pk = keys.filter(k => m[k].wpmN);
+    $('chartPace').innerHTML = lineChart(pk.map(k => ({ x: lab(k), y: m[k].wpmS / m[k].wpmN })), 60, 220, v => Math.round(v));
+  }
+
+  // ===================== SPEECH + LIVE METRICS =====================
+  const FILLER_RE = /\b(um+|uh+|er+|erm|ah+|you know|basically|actually|i mean|sort of|kind of)\b/gi;
+  function countWords(t){ return (String(t).match(/\S+/g) || []).length; }
+  function countFillers(t){ return (String(t).match(FILLER_RE) || []).length; }
+  function startSR(){
+    finalText = ''; interimText = '';
+    const lang = $('lang').value;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(lang === 'off') return;
+    if(!SR){ $('liveText').textContent = 'This browser has no speech-to-text. Use Chrome for transcripts, pace and filler counts.'; return; }
+    sr = new SR(); sr.lang = lang; sr.continuous = true; sr.interimResults = true;
+    sr.onresult = e => {
+      let interim = '';
+      for(let i = e.resultIndex; i < e.results.length; i++){
+        const t = e.results[i][0].transcript;
+        if(e.results[i].isFinal) finalText += t.trim() + ' '; else interim += t;
+      }
+      interimText = interim; updateLive();
+      $('liveText').textContent = (finalText + interimText).slice(-200);
+    };
+    sr.onerror = e => { if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){ srWant = false; $('liveText').textContent = 'Speech-to-text was blocked. Recording continues without a transcript.'; } };
+    sr.onend = () => { if(srWant){ try{ sr.start(); }catch(e){} } };
+    srWant = true; try{ sr.start(); }catch(e){}
+  }
+  function stopSR(){ srWant = false; if(sr){ try{ sr.stop(); }catch(e){} } }
+  function updateLive(){
+    const text = finalText + interimText;
+    const w = countWords(text), f = countFillers(text);
+    $('wordChip').textContent = 'Words: ' + w;
+    $('fillChip').textContent = 'Fillers: ' + f;
+    $('fillChip').style.borderColor = f > 4 ? 'var(--warn)' : 'var(--line)';
+  }
+  function updatePace(el){
+    const text = finalText + interimText, w = countWords(text);
+    samples.push([el, w]);
+    let ref = samples[0];
+    for(let i = samples.length - 1; i >= 0; i--){ if(el - samples[i][0] >= 20){ ref = samples[i]; break; } }
+    const span = el - ref[0];
+    if(span < 6 || w < 8){ $('paceChip').textContent = 'Pace: —'; return; }
+    const wpm = Math.round((w - ref[1]) / span * 60);
+    $('paceChip').textContent = 'Pace: ' + wpm + ' wpm';
+    const pct = Math.min(100, Math.max(0, (wpm - 60) / 160 * 100));
+    $('paceMark').style.left = 'calc(' + pct + '% - 2px)';
+    $('paceHint').textContent = wpm < 110 ? 'A little slow. Add energy.' : wpm > 160 ? 'Too fast. Slow down and pause.' : 'Good pace.';
+  }
+
+  // ===================== RECORDING =====================
   function pickMime(isVideo){
-    const opts = isVideo
-      ? ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']
-      : ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+    const opts = isVideo ? ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'] : ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
     for(const m of opts){ if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; }
     return '';
   }
-
-  function fmt(s){ s = Math.floor(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+  function beep(freq, ms){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = freq; g.gain.value = 0.06; o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + ms / 1000);
+    }catch(e){}
+  }
+  function signal(kind){
+    const mode = $('alert').value;
+    if(mode === 'vib' && navigator.vibrate) navigator.vibrate(kind === 'end' ? [200, 100, 200] : 200);
+    if(mode === 'beep') beep(kind === 'end' ? 660 : 880, kind === 'end' ? 300 : 150);
+  }
+  function stopTracks(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 
   async function startRec(){
-    clearReview();
-    setStatus('');
-    const isVideo = $('mode').value === 'video';
-    const h = parseInt($('quality').value, 10);
+    if(!state.cur){ setStatus('Pick or type a question first.', 'err'); return; }
+    clearReview(); setStatus('');
+    const isVideo = $('mode').value === 'video', h = parseInt($('quality').value, 10);
     try{
       stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
         video: isVideo ? { facingMode: $('facing').value, height: { ideal: h }, width: { ideal: Math.round(h * 16 / 9) } } : false
       });
-    }catch(e){
-      setStatus('Could not open the ' + (isVideo ? 'camera and microphone' : 'microphone') + '. Allow access in your browser settings and try again.', 'err');
-      return;
-    }
-    const mime = pickMime(isVideo);
-    const bitrate = isVideo ? (h === 720 ? 1800000 : 800000) : 64000;
+    }catch(e){ setStatus('Could not open the ' + (isVideo ? 'camera and microphone' : 'microphone') + '. Allow access in your browser settings and try again.', 'err'); return; }
+    const mime = pickMime(isVideo), bitrate = isVideo ? (h === 720 ? 1800000 : 800000) : 64000;
     try{
       recorder = new MediaRecorder(stream, Object.assign(mime ? { mimeType: mime } : {}, isVideo ? { videoBitsPerSecond: bitrate, audioBitsPerSecond: 96000 } : { audioBitsPerSecond: bitrate }));
-    }catch(e){
-      setStatus('This browser cannot record in the chosen mode.', 'err');
-      stopTracks(); return;
-    }
+    }catch(e){ setStatus('This browser cannot record in the chosen mode.', 'err'); stopTracks(); return; }
     chunks = [];
     recorder.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
     recorder.onstop = onStopped;
     recorder.start(1000);
-
-    if(isVideo){
-      const v = $('live'); v.srcObject = stream; v.classList.remove('hidden'); v.play().catch(()=>{});
-    }
+    samples = []; alerted = {};
+    startSR();
+    if(isVideo){ const v = $('live'); v.srcObject = stream; v.classList.remove('hidden'); v.play().catch(() => {}); }
     startTs = Date.now();
-    show('timer', true);
-    tick = setInterval(() => { $('timerText').textContent = fmt((Date.now() - startTs) / 1000); }, 500);
+    show('livePanel', true); updateLive(); $('paceChip').textContent = 'Pace: —'; $('paceMark').style.left = '0';
+    tick = setInterval(onTick, 250); onTick();
     $('startBtn').disabled = true; $('stopBtn').disabled = false;
-    ['mode','quality','facing'].forEach(i => $(i).disabled = true);
+    ['mode','quality','facing','lang','limit'].forEach(i => $(i).disabled = true);
   }
-
-  function stopTracks(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
-
-  function stopRec(){ if(recorder && recorder.state !== 'inactive') recorder.stop(); }
-
+  function onTick(){
+    const el = (Date.now() - startTs) / 1000, limit = parseInt($('limit').value, 10);
+    const c = $('clock'), ct = $('clockText');
+    if(limit){
+      const rem = limit - el;
+      if(rem >= 0){ ct.textContent = fmt(Math.ceil(rem)); c.className = 'big' + (rem <= 15 ? ' warn' : ''); }
+      else{ ct.textContent = '+' + fmt(-rem); c.className = 'big over'; }
+      if(rem <= 10 && !alerted.t10){ alerted.t10 = 1; if(rem > 0) signal('warn'); }
+      if(rem <= 0 && !alerted.t0){ alerted.t0 = 1; signal('end'); if($('auto').value === '1') stopRec(); }
+    }else{ ct.textContent = fmt(el); c.className = 'big'; }
+    if(Math.floor(el) !== alerted.s){ alerted.s = Math.floor(el); updatePace(el); }
+  }
+  function stopRec(){ stopSR(); if(recorder && recorder.state !== 'inactive') recorder.stop(); }
   function onStopped(){
-    clearInterval(tick); show('timer', false);
+    clearInterval(tick); show('livePanel', false);
+    recDur = Math.round((Date.now() - startTs) / 1000);
+    curStamp = new Date().toISOString().slice(0, 19).replace('T', ' ').replace(/:/g, '-'); savedStamp = '';
     stopTracks();
     const isVideo = $('mode').value === 'video';
     $('live').srcObject = null; show('live', false);
@@ -308,147 +683,326 @@ small{color:var(--mute)}
     blob = new Blob(chunks, { type: blobMime });
     reviewUrl = URL.createObjectURL(blob);
     const rv = isVideo ? $('reviewVideo') : $('reviewAudio');
-    show('reviewVideo', isVideo); show('reviewAudio', !isVideo);
-    rv.src = reviewUrl;
+    show('reviewVideo', isVideo); show('reviewAudio', !isVideo); rv.src = reviewUrl;
     show('review', true);
+    newRating = [0,0,0]; rateWidget($('rateNew'), newRating, v => { newRating = v; });
+    setTimeout(() => { $('transcript').value = finalText.trim(); updateStats(); }, 900);
     $('startBtn').disabled = false; $('stopBtn').disabled = true;
-    ['mode','quality','facing'].forEach(i => $(i).disabled = false);
-    setStatus('Recorded ' + fmt((Date.now() - startTs) / 1000) + ' (' + (blob.size / 1048576).toFixed(1) + ' MB). Watch it, then save or discard.');
+    ['mode','quality','facing','lang','limit'].forEach(i => $(i).disabled = false);
+    $('uploadBtn').disabled = false; $('fuBtn').disabled = false;
+    setStatus('Recorded ' + fmt(recDur) + ' (' + (blob.size / 1048576).toFixed(1) + ' MB). Watch it, rate it, then save.');
   }
-
   function clearReview(){
     if(reviewUrl){ URL.revokeObjectURL(reviewUrl); reviewUrl = null; }
-    blob = null; chunks = [];
+    blob = null; chunks = []; savedStamp = '';
     $('reviewVideo').removeAttribute('src'); $('reviewAudio').removeAttribute('src');
-    $('note').value = '';
+    $('note').value = ''; $('transcript').value = ''; $('stats').textContent = '';
     show('review', false); show('bar', false); $('barFill').style.width = '0';
   }
+  function curStats(){
+    const t = $('transcript').value.trim(), words = countWords(t), fl = countFillers(t);
+    return { words, fl, wpm: recDur ? Math.round(words / (recDur / 60)) : 0 };
+  }
+  function updateStats(){
+    const t = $('transcript').value.trim(); if(!t){ $('stats').textContent = ''; return; }
+    const s = curStats();
+    $('stats').textContent = s.words + ' words · about ' + s.wpm + ' words per minute · ' + s.fl + ' filler words (' + (s.words ? (s.fl / s.words * 100).toFixed(1) : 0) + ' per 100 words)';
+  }
 
-  async function upload(){
-    if(!blob) return;
-    $('uploadBtn').disabled = true; $('discardBtn').disabled = true;
+  // ===================== SAVE =====================
+  async function saveTake(){
+    if(!blob) return false;
+    if(savedStamp) return true;
+    $('uploadBtn').disabled = true; $('fuBtn').disabled = true; $('discardBtn').disabled = true;
     show('bar', true); setStatus('Uploading…');
     try{
-      const parent = await getFolder();
+      const parent = await getFolder(), c = state.cur;
       const isVideo = blobMime.startsWith('video');
       const ext = blobMime.includes('mp4') ? (isVideo ? 'mp4' : 'm4a') : blobMime.includes('ogg') ? 'ogg' : 'webm';
-      const stamp = new Date().toISOString().slice(0,16).replace('T',' ').replace(':','-');
-      const q = $('question').value.trim();
-      await uploadResumable(blob, {
-        name: stamp + (isVideo ? ' video' : ' audio') + '.' + ext,
-        parents: [parent],
-        description: $('note').value.trim(),
-        appProperties: { question: q.slice(0, 120), duration: String(Math.round((Date.now() - startTs) / 1000)) }
-      }, p => { $('barFill').style.width = Math.round(p * 100) + '%'; });
+      const s = curStats(), kind = c.kind === 'fu' ? 'fu' : 'main';
+      const props = { take: curStamp, kind: kind, q: c.q.slice(0, 100), qid: c.id, dur: String(recDur), wpm: String(s.wpm), fl: String(s.fl), w: String(s.words) };
+      if(newRating.every(v => v > 0)) props.s = newRating.join(',');
+      if(c.parent) props.parent = c.parent;
+      await uploadResumable(blob, { name: curStamp + (isVideo ? ' video' : ' audio') + '.' + ext, parents: [parent], appProperties: props }, p => { $('barFill').style.width = Math.round(p * 100) + '%'; });
+      const meta = { v: 1, stamp: curStamp, question: c.q, qid: c.id, kind: kind, parent: c.parent || '', transcript: $('transcript').value.trim(), note: $('note').value.trim(), notes: [], feedback: '', rec: { dur: recDur, words: s.words, wpm: s.wpm, fillers: s.fl } };
+      const mr = await uploadResumable(new Blob([JSON.stringify(meta)], { type: 'application/json' }), { name: curStamp + ' details.json', parents: [parent], appProperties: { take: curStamp, kind: 'meta' } });
+      state.metaIds[curStamp] = mr.id;
+      savedStamp = curStamp;
       setStatus('Saved to Drive.', 'ok');
-      clearReview();
-      loadTakes();
+      refresh();
+      return true;
     }catch(e){
       setStatus('Upload failed: ' + e.message + '. Your recording is still here; try again.', 'err');
-    }finally{
-      $('uploadBtn').disabled = false; $('discardBtn').disabled = false;
-    }
+      $('uploadBtn').disabled = false; $('fuBtn').disabled = false;
+      return false;
+    }finally{ $('discardBtn').disabled = false; }
   }
 
-  // ---------- Takes list & playback ----------
-  function esc(s){ return String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  // ===================== AI =====================
+  async function gemini(prompt){
+    const key = store.get('ip_gkey'); if(!key) throw new Error('NOKEY');
+    const models = [store.get('ip_gmodel') || 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'].filter((v, i, a) => a.indexOf(v) === i);
+    let lastErr = new Error('No reply');
+    for(const m of models){
+      let r;
+      try{
+        r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
+      }catch(e){ throw new Error('Network error calling Gemini'); }
+      if(r.ok){
+        const j = await r.json();
+        const t = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('');
+        if(t.trim()) return t.trim(); lastErr = new Error('Empty reply'); continue;
+      }
+      let msg = String(r.status); try{ const j = await r.json(); msg = (j.error && j.error.message) || msg; }catch(e){}
+      lastErr = new Error(msg); if(r.status !== 404 && r.status !== 400) break;
+    }
+    throw lastErr;
+  }
+  function feedbackPrompt(question, text, dur, limit){
+    const w = countWords(text), fl = countFillers(text), wpm = dur ? Math.round(w / (dur / 60)) : 0;
+    return 'Act as a strict but fair UPSC Personality Test (interview) coach. Below is my spoken answer, auto-transcribed, so ignore small speech-recognition errors.\n\n' +
+      'Question: ' + (question || '(not recorded)') + '\n' +
+      'Length: ' + (dur ? fmt(dur) : 'unknown') + (limit ? ' against a limit of ' + fmt(limit) : '') + ', ' + w + ' words, about ' + wpm + ' words per minute, ' + fl + ' filler words.\n\n' +
+      'Give concise feedback in plain text without markdown headings:\n' +
+      '1. Content and structure: what was strong, what was missing.\n' +
+      '2. Two follow-up questions a board member would likely ask.\n' +
+      '3. Language: grammar and wording corrections with better phrasings.\n' +
+      '4. Delivery: pace, fillers, and whether it fit the time.\n' +
+      '5. A tighter model answer I can deliver in about 90 seconds.\n\n' +
+      'My answer:\n' + text;
+  }
+  async function runFeedback(question, text, dur, outEl, msgEl, boxId){
+    if(boxId) show(boxId, true);
+    const prompt = feedbackPrompt(question, text, dur, parseInt($('limit').value, 10) || 0);
+    outEl.classList.remove('hidden'); outEl.textContent = '';
+    if(store.get('ip_gkey')){
+      msgEl.textContent = 'Asking Gemini…'; msgEl.className = 'status';
+      try{
+        const t = clean(await gemini(prompt));
+        outEl.textContent = t; msgEl.textContent = ''; return t;
+      }catch(e){ msgEl.textContent = 'Gemini error: ' + e.message + '. Showing a prompt you can paste into Claude instead.'; msgEl.className = 'status err'; }
+    }
+    outEl.textContent = prompt;
+    let copied = false; try{ await navigator.clipboard.writeText(prompt); copied = true; }catch(e){}
+    msgEl.innerHTML = (copied ? 'Prompt copied. ' : 'Copy the prompt below. ') + '<a href="https://claude.ai/new" target="_blank" rel="noopener" style="color:var(--accent)">Open Claude</a> and paste it.';
+    msgEl.className = 'status';
+    return '';
+  }
+  async function makeFollowUp(question, text){
+    if(store.get('ip_gkey') && text){
+      try{
+        const t = await gemini('You are a UPSC Personality Test board member. The candidate was asked: "' + question + '"\nCandidate\'s answer (auto-transcribed): "' + text + '"\n\nAsk ONE sharp follow-up question that probes the weakest or most interesting part of the answer. Maximum 25 words. Output only the question.');
+        const line = clean(t).split('\n').filter(Boolean)[0].replace(/^["'\s]+|["'\s]+$/g, '');
+        if(line) return line;
+      }catch(e){}
+    }
+    return FALLBACK_FU[Math.floor(Math.random() * FALLBACK_FU.length)];
+  }
 
-  async function loadTakes(){
-    try{
-      const parent = await getFolder();
-      const q = encodeURIComponent("'" + parent + "' in parents and trashed=false");
-      const r = await api('https://www.googleapis.com/drive/v3/files?q=' + q + '&orderBy=createdTime desc&pageSize=100&fields=files(id,name,mimeType,size,createdTime,description,appProperties)');
-      const files = (await r.json()).files || [];
-      const list = $('list');
-      if(!files.length){ list.innerHTML = '<small>Nothing yet.</small>'; return; }
-      list.innerHTML = files.map(f => {
-        const ap = f.appProperties || {};
-        const mb = f.size ? (f.size / 1048576).toFixed(1) + ' MB' : '';
-        const dur = ap.duration ? fmt(+ap.duration) : '';
-        return '<div class="take" data-id="' + f.id + '" data-mime="' + esc(f.mimeType) + '">' +
-          '<div><strong>' + esc(ap.question || f.name) + '</strong></div>' +
-          '<div class="meta">' + esc(new Date(f.createdTime).toLocaleString()) + (dur ? ' · ' + dur : '') + (mb ? ' · ' + mb : '') + '</div>' +
-          '<label>Notes</label><textarea class="tnote">' + esc(f.description) + '</textarea>' +
-          '<div class="row" style="margin-top:8px">' +
-          '<button class="primary play">Play</button><button class="savenote">Save notes</button><button class="danger del">Delete</button></div>' +
-        '</div>';
+  // ===================== RATINGS =====================
+  function rateWidget(root, vals, onChange){
+    const rows = [['c','Content'],['f','Fluency'],['x','Confidence']];
+    root.innerHTML = rows.map((r, i) => '<div class="rrow"><span>' + r[1] + '</span><span class="rbtns" data-i="' + i + '">' + [1,2,3,4,5].map(v => '<button type="button" data-v="' + v + '" class="' + (vals && vals[i] === v ? 'on' : '') + '">' + v + '</button>').join('') + '</span></div>').join('');
+    root.onclick = e => {
+      const b = e.target.closest('button'); if(!b) return;
+      [...b.parentNode.children].forEach(c => c.classList.remove('on')); b.classList.add('on');
+      const out = [0,1,2].map(i => { const on = root.querySelector('.rbtns[data-i="' + i + '"] .on'); return on ? +on.dataset.v : 0; });
+      if(onChange) onChange(out);
+    };
+  }
+
+  // ===================== TAKES TAB =====================
+  function renderTakes(){
+    const list = $('list');
+    if(!state.takes.length){ list.innerHTML = '<small>Nothing yet. Record your first answer.</small>'; return; }
+    const groups = {};
+    state.takes.forEach(t => { (groups[t.qid] = groups[t.qid] || []).push(t); });
+    const gl = Object.keys(groups).map(k => groups[k]);
+    gl.sort((a, b) => Math.max.apply(null, b.map(t => +t.created)) - Math.max.apply(null, a.map(t => +t.created)));
+    list.innerHTML = gl.map(g => {
+      const asc = g.slice().sort((a, b) => a.created - b.created);
+      const best = Math.max.apply(null, asc.map(t => overall(t.scores) || 0));
+      const head = asc[0];
+      const rows = asc.map((t, i) => {
+        const ov = overall(t.scores);
+        return '<tr><td>' + (i + 1) + (t.kind === 'fu' ? ' (follow-up)' : '') + '</td><td>' + esc(t.created.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })) + '</td><td>' + fmt(t.dur) + '</td><td>' + (ov ? ov.toFixed(1) : '—') + '</td><td>' + (t.wpm || '—') + '</td><td>' + (t.words ? t.fl : '—') + '</td><td><button data-play="' + t.id + '" class="primary" style="padding:3px 10px">Play</button></td></tr>';
       }).join('');
-    }catch(e){
-      $('list').innerHTML = '<small style="color:var(--bad)">Could not load takes: ' + esc(e.message) + '</small>';
-    }
+      return '<div class="grp"><div><strong>' + esc(head.q) + '</strong></div><div class="mute" style="font-size:13px">' + asc.length + ' attempt' + (asc.length === 1 ? '' : 's') + (best ? ' · best ' + best.toFixed(1) : '') + '</div>' +
+        '<table><tr><th>#</th><th>Date</th><th>Time</th><th>Score</th><th>wpm</th><th>Fillers</th><th></th></tr>' + rows + '</table></div>';
+    }).join('');
   }
 
-  async function play(id, mime){
-    show('player', true);
-    setStatus('Loading…', '', 'playStatus');
+  const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+  function dEl(){ const t = state.detail; return t && t.mime.startsWith('video') ? $('dVideo') : $('dAudio'); }
+  async function openTake(id){
+    const t = state.takes.find(x => x.id === id); if(!t) return;
+    state.detail = t; state.detailMeta = null;
+    show('detail', true); $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('dTitle').textContent = t.q;
+    $('dMeta').textContent = t.created.toLocaleString() + ' · ' + fmt(t.dur) + (t.size ? ' · ' + (t.size / 1048576).toFixed(1) + ' MB' : '');
+    $('dTrans').textContent = 'Loading…'; $('dNotes').innerHTML = ''; show('dFbOut', false); setStatus('', '', 'dStatus');
+    const isVideo = t.mime.startsWith('video');
+    show('dVideo', isVideo); show('dAudio', !isVideo);
+    $('dVideo').pause(); $('dAudio').pause();
+    rateWidget($('dRate'), t.scores || [0,0,0], async v => {
+      t.scores = v;
+      if(v.every(x => x > 0)){ try{ await patchProps(t.id, { s: v.join(',') }); renderAll(); }catch(e){ setStatus('Could not save rating: ' + e.message, 'err', 'dStatus'); } }
+    });
+    $('speeds').innerHTML = SPEEDS.map(s => '<button data-speed="' + s + '" class="' + (s === 1 ? 'on' : '') + '">' + s + 'x</button>').join('');
     try{
-      const r = await api('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media');
-      const b = await r.blob();
-      if(playUrl) URL.revokeObjectURL(playUrl);
-      playUrl = URL.createObjectURL(b);
-      const isVideo = (mime || '').startsWith('video');
-      const el = isVideo ? $('playVideo') : $('playAudio');
-      $('playVideo').pause(); $('playAudio').pause();
-      show('playVideo', isVideo); show('playAudio', !isVideo);
-      el.src = playUrl; el.play().catch(()=>{});
-      setStatus('', '', 'playStatus');
-      $('player').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }catch(e){
-      setStatus('Could not load: ' + e.message, 'err', 'playStatus');
-    }
+      const r = await api(DRIVE + '/' + t.id + '?alt=media'); const b = await r.blob();
+      if(playUrl) URL.revokeObjectURL(playUrl); playUrl = URL.createObjectURL(b);
+      const el = dEl(); el.src = playUrl; el.playbackRate = 1; el.play().catch(() => {});
+    }catch(e){ setStatus('Could not load the recording: ' + e.message, 'err', 'dStatus'); }
+    const mid = state.metaIds[t.stamp];
+    if(mid){
+      try{
+        const m = await readJson(mid); state.detailMeta = m;
+        $('dTrans').textContent = m.transcript || '(no transcript saved)';
+        renderNotes();
+        if(m.feedback){ $('dFbOut').textContent = m.feedback; show('dFbOut', true); }
+      }catch(e){ $('dTrans').textContent = '(could not load details)'; }
+    }else $('dTrans').textContent = '(no transcript saved)';
+  }
+  function renderNotes(){
+    const m = state.detailMeta; if(!m){ $('dNotes').innerHTML = ''; return; }
+    const ns = (m.notes || []).map((n, i) => ({ n: n, i: i })).sort((a, b) => a.n.t - b.n.t);
+    const first = m.note ? '<div class="nrow"><span class="mute">Note:</span><span>' + esc(m.note) + '</span></div>' : '';
+    $('dNotes').innerHTML = first + ns.map(o => '<div class="nrow"><button class="t" data-jump="' + o.n.t + '">' + fmt(o.n.t) + '</button><span style="flex:1">' + esc(o.n.x) + '</span><button class="t danger" data-delnote="' + o.i + '" aria-label="Delete note">x</button></div>').join('');
+  }
+  async function saveMeta(){
+    const t = state.detail, m = state.detailMeta, mid = t && state.metaIds[t.stamp];
+    if(!m || !mid) return;
+    try{ await updateJson(mid, m); }catch(e){ setStatus('Could not save: ' + e.message, 'err', 'dStatus'); }
   }
 
-  // ---------- Events ----------
+  // ===================== EVENTS =====================
   $('signinBtn').onclick = () => {
     if(!tokenClient && !initTokenClient()){ setStatus('Google sign-in is still loading. Try again in a moment.', 'err', 'signinStatus'); return; }
     tokenClient.requestAccessToken({ prompt: store.get('ip_signed') ? '' : 'consent' });
   };
   $('signoutBtn').onclick = () => {
     if(token && window.google) google.accounts.oauth2.revoke(token, () => {});
-    token = null; folderId = null; store.del('ip_signed');
-    $('list').innerHTML = '<small>Nothing yet.</small>'; show('player', false);
-    route();
+    token = null; folderId = null; store.del('ip_signed'); route();
   };
+  $('tabs').onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    ['practice','takes','progress','settings'].forEach(n => show('tab-' + n, n === b.dataset.tab));
+    [...$('tabs').children].forEach(c => c.classList.toggle('on', c === b));
+    if(b.dataset.tab === 'progress') renderProgress();
+  };
+  function goTab(n){ $('tabs').querySelector('[data-tab="' + n + '"]').click(); }
+  $('goImport').onclick = () => goTab('settings');
+
+  $('secSel').onchange = () => { state.section = $('secSel').value; renderQuestionUI(); };
+  $('qSel').onchange = () => { const q = state.qs.find(x => x.id === $('qSel').value); if(q) setCur(q); };
+  $('randBtn').onclick = () => { const q = randomQ(); if(q) setCur(q); };
+  $('nextBtn').onclick = () => { const q = nextQ(); if(q) setCur(q); };
+  $('retryBtn').onclick = () => { if(state.cur){ setCur(state.cur, state.cur.kind, state.cur.parent); window.scrollTo({ top: $('startBtn').offsetTop - 200, behavior: 'smooth' }); } };
+  $('customBtn').onclick = () => { const t = $('customQ').value.trim(); if(t){ setCur({ id: hash(t), q: t, sec: 'Custom', sub: '' }); $('customQ').value = ''; } };
+
   $('startBtn').onclick = startRec;
   $('stopBtn').onclick = stopRec;
   $('discardBtn').onclick = () => { clearReview(); setStatus(''); };
-  $('uploadBtn').onclick = upload;
-  $('refreshBtn').onclick = loadTakes;
-  $('mode').onchange = () => { $('quality').disabled = $('facing').disabled = $('mode').value === 'audio'; };
+  $('uploadBtn').onclick = saveTake;
+  $('transcript').oninput = updateStats;
+  $('fbBtn').onclick = async () => {
+    const t = $('transcript').value.trim();
+    if(!t){ setStatus('No transcript yet. Record with speech-to-text on, or type your answer above.', 'err'); return; }
+    await runFeedback(state.cur ? state.cur.q : '', t, recDur, $('fbText'), $('fbMsg'), 'fbBox');
+    $('fbBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  $('fuBtn').onclick = async () => {
+    const t = $('transcript').value.trim(), parentQ = state.cur ? state.cur.q : '';
+    $('fuBtn').disabled = true;
+    const ok = await saveTake(); if(!ok){ return; }
+    setStatus('Board member is thinking…');
+    const fu = await makeFollowUp(parentQ, t);
+    $('limit').value = '90';
+    const parentStamp = curStamp;
+    clearReview();
+    setCur({ id: hash('fu:' + fu), q: fu, sec: 'Board follow-up', sub: '' }, 'fu', parentStamp);
+    setStatus('Follow-up ready. You have 90 seconds. Tap Start recording.', 'ok');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-  $('list').addEventListener('click', async e => {
-    const take = e.target.closest('.take'); if(!take) return;
-    const id = take.dataset.id;
-    if(e.target.classList.contains('play')) play(id, take.dataset.mime);
-    if(e.target.classList.contains('savenote')){
-      try{
-        await api('https://www.googleapis.com/drive/v3/files/' + id, {
-          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ description: take.querySelector('.tnote').value })
-        });
-        e.target.textContent = 'Saved'; setTimeout(() => e.target.textContent = 'Save notes', 1200);
-      }catch(err){ alert('Could not save notes: ' + err.message); }
-    }
-    if(e.target.classList.contains('del')){
-      if(!confirm('Delete this take from Drive?')) return;
-      try{
-        await api('https://www.googleapis.com/drive/v3/files/' + id, { method: 'DELETE' });
-        take.remove();
-      }catch(err){ alert('Could not delete: ' + err.message); }
-    }
-  });
+  $('refreshBtn').onclick = refresh;
+  $('list').onclick = e => { const b = e.target.closest('[data-play]'); if(b) openTake(b.dataset.play); };
+  $('speeds').onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    dEl().playbackRate = +b.dataset.speed;
+    [...$('speeds').children].forEach(c => c.classList.toggle('on', c === b));
+  };
+  ['dVideo','dAudio'].forEach(id => { $(id).addEventListener('timeupdate', () => { $('dNoteT').textContent = fmt($(id).currentTime); }); });
+  $('dNoteAdd').onclick = async () => {
+    const x = $('dNoteIn').value.trim(), m = state.detailMeta; if(!x || !m) return;
+    m.notes = m.notes || []; m.notes.push({ t: Math.round(dEl().currentTime), x: x });
+    $('dNoteIn').value = ''; renderNotes(); await saveMeta();
+  };
+  $('dNotes').onclick = async e => {
+    const j = e.target.closest('[data-jump]');
+    if(j){ const el = dEl(); el.currentTime = +j.dataset.jump; el.play().catch(() => {}); return; }
+    const d = e.target.closest('[data-delnote]');
+    if(d && state.detailMeta){ state.detailMeta.notes.splice(+d.dataset.delnote, 1); renderNotes(); await saveMeta(); }
+  };
+  $('dFb').onclick = async () => {
+    const m = state.detailMeta, t = state.detail; if(!m || !m.transcript){ setStatus('No transcript saved for this take.', 'err', 'dStatus'); return; }
+    const text = await runFeedback(m.question, m.transcript, t.dur, $('dFbOut'), $('dStatus'));
+    if(text){ m.feedback = text; await saveMeta(); }
+  };
+  $('dRetry').onclick = () => {
+    const t = state.detail; if(!t) return;
+    const q = state.qs.find(x => x.id === t.qid);
+    const m = state.detailMeta;
+    const text = q ? q.q : (m && m.question) || t.q;
+    setCur(q ? q : { id: t.qid, q: text, sec: t.kind === 'fu' ? 'Board follow-up' : 'Custom', sub: '' }, t.kind === 'fu' ? 'fu' : 'main', '');
+    goTab('practice'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  $('dDel').onclick = async () => {
+    const t = state.detail; if(!t || !confirm('Delete this take and its details from Drive?')) return;
+    try{
+      await api(DRIVE + '/' + t.id, { method: 'DELETE' });
+      const mid = state.metaIds[t.stamp]; if(mid) await api(DRIVE + '/' + mid, { method: 'DELETE' });
+      show('detail', false); $('dVideo').removeAttribute('src'); $('dAudio').removeAttribute('src'); state.detail = null; refresh();
+    }catch(err){ setStatus('Could not delete: ' + err.message, 'err', 'dStatus'); }
+  };
 
-  // ---------- Boot ----------
+  // settings
+  $('gkey').value = store.get('ip_gkey') || ''; $('gmodel').value = store.get('ip_gmodel') || '';
+  $('goal').value = store.get('ip_goal') || '6'; $('remTime').value = store.get('ip_rem') || '20:00';
+  $('gsave').onclick = () => { store.set('ip_gkey', $('gkey').value.trim()); store.set('ip_gmodel', $('gmodel').value.trim()); setStatus('Saved in this browser.', 'ok', 'gStatus'); };
+  $('gtest').onclick = async () => {
+    store.set('ip_gkey', $('gkey').value.trim()); store.set('ip_gmodel', $('gmodel').value.trim());
+    setStatus('Testing…', '', 'gStatus');
+    try{ const t = await gemini('Reply with the single word: ready'); setStatus('Works. Reply: ' + clean(t).slice(0, 40), 'ok', 'gStatus'); }
+    catch(e){ setStatus(e.message === 'NOKEY' ? 'Paste a key first.' : 'Failed: ' + e.message, 'err', 'gStatus'); }
+  };
+  $('goal').onchange = () => { store.set('ip_goal', String(Math.max(1, +$('goal').value || 6))); renderAll(); };
+  $('remTime').onchange = () => store.set('ip_rem', $('remTime').value);
+  $('calBtn').onclick = () => {
+    const [hh, mm] = ($('remTime').value || '20:00').split(':').map(Number);
+    const s = new Date(); s.setHours(hh, mm, 0, 0); if(s < new Date()) s.setDate(s.getDate() + 1);
+    const e = new Date(s.getTime() + 30 * 60000);
+    const f = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '00';
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Asia/Kolkata';
+    const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Interview practice') +
+      '&details=' + encodeURIComponent('Record your answers. ' + location.href.split('#')[0]) +
+      '&dates=' + f(s) + '/' + f(e) + '&ctz=' + encodeURIComponent(tz) +
+      '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;UNTIL=20270110T180000Z');
+    window.open(url, '_blank', 'noopener');
+  };
+  $('qFile').onchange = async () => { const f = $('qFile').files[0]; if(f){ $('qPaste').value = await f.text(); setStatus('File loaded. Tap Import.', '', 'qStatus'); } };
+  $('qImport').onclick = () => importQuestions($('qPaste').value);
+
+  // ===================== BOOT =====================
   route();
-  if(clientId){
-    waitForGoogle(() => {
-      initTokenClient();
-      // Try a silent sign-in if the user signed in before.
-      if(store.get('ip_signed') && tokenClient){
-        tokenClient.requestAccessToken({ prompt: '' });
-      }
-    });
-  }
+  const cachedQ = store.get('ip_q');
+  if(cachedQ){ try{ const j = JSON.parse(cachedQ); if(j.items) state.qs = j.items; }catch(e){} }
+  renderQuestionUI(); renderChips();
+  waitForGoogle(() => {
+    initTokenClient();
+    if(store.get('ip_signed') && tokenClient) tokenClient.requestAccessToken({ prompt: '' });
+  });
 })();
 </script>
 </body>
