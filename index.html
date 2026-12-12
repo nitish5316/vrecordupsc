@@ -48,24 +48,12 @@ small{color:var(--mute)}
 <main>
   <h1>Interview practice</h1>
 
-  <!-- One-time setup -->
-  <section id="setup" class="hidden">
-    <h2>One-time setup</h2>
-    <label for="cid">Google OAuth client ID</label>
-    <input id="cid" type="text" placeholder="1234567890-abc.apps.googleusercontent.com" autocomplete="off">
-    <div class="row" style="margin-top:12px">
-      <button class="primary" id="saveCid">Save</button>
-    </div>
-    <div class="status">Saved only in this browser.</div>
-  </section>
-
   <!-- Sign in -->
   <section id="signin" class="hidden">
     <h2>Sign in</h2>
     <p style="margin:0 0 12px;color:var(--mute)">Your takes are saved in a private “Interview Practice” folder in your Google Drive. This page can only see files it creates.</p>
     <div class="row">
       <button class="primary" id="signinBtn">Sign in with Google</button>
-      <button id="resetCid">Change client ID</button>
     </div>
     <div class="status" id="signinStatus"></div>
   </section>
@@ -146,8 +134,8 @@ small{color:var(--mute)}
 (function(){
   const SCOPE = 'https://www.googleapis.com/auth/drive.file';
   const FOLDER_NAME = 'Interview Practice';
-  // Optional: paste your client ID here to skip the setup screen.
-  const HARDCODED_CLIENT_ID = '';
+  // PASTE YOUR GOOGLE CLIENT ID BETWEEN THE QUOTES (one time, before uploading to GitHub):
+  const CLIENT_ID = '659164679949-0lsetu58glghsdf6h9n6hht0b61l7tte.apps.googleusercontent.com';
 
   const $ = id => document.getElementById(id);
   const store = {
@@ -156,7 +144,7 @@ small{color:var(--mute)}
     del(k){ try{ localStorage.removeItem(k); }catch(e){} }
   };
 
-  let clientId = HARDCODED_CLIENT_ID || store.get('ip_cid') || '';
+  const clientId = CLIENT_ID.indexOf('PASTE_') === 0 ? '' : CLIENT_ID;
   let token = null, tokenExp = 0, tokenClient = null, folderId = null;
   let stream = null, recorder = null, chunks = [], blob = null, blobMime = '', startTs = 0, tick = null;
   let playUrl = null, reviewUrl = null;
@@ -165,8 +153,9 @@ small{color:var(--mute)}
   function setStatus(msg, cls, el){ const s = $(el || 'status'); s.textContent = msg || ''; s.className = 'status' + (cls ? ' ' + cls : ''); }
 
   function route(){
-    show('setup', !clientId);
-    show('signin', !!clientId && !token);
+    show('signin', !token);
+    $('signinBtn').disabled = !clientId;
+    if(!clientId) setStatus('Client ID is missing. Open index.html, paste it into CLIENT_ID near the top of the script, and upload again.', 'err', 'signinStatus');
     show('app', !!token);
   }
 
@@ -410,14 +399,6 @@ small{color:var(--mute)}
   }
 
   // ---------- Events ----------
-  $('saveCid').onclick = () => {
-    const v = $('cid').value.trim();
-    if(!v) return;
-    clientId = v; store.set('ip_cid', v);
-    waitForGoogle(() => { initTokenClient(); route(); });
-    route();
-  };
-  $('resetCid').onclick = () => { store.del('ip_cid'); clientId = HARDCODED_CLIENT_ID; $('cid').value = ''; route(); };
   $('signinBtn').onclick = () => {
     if(!tokenClient && !initTokenClient()){ setStatus('Google sign-in is still loading. Try again in a moment.', 'err', 'signinStatus'); return; }
     tokenClient.requestAccessToken({ prompt: store.get('ip_signed') ? '' : 'consent' });
