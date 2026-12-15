@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interview practice</title>
+<title>Recording hub</title>
 <style>
 :root{
   --bg:#0f1a2e; --panel:#17233d; --line:#2a3a5c; --text:#e8edf7; --mute:#93a1bd;
@@ -11,75 +11,70 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:680px;margin:0 auto;padding:12px 14px 80px}
-h1{font-size:20px;margin:6px 0 2px}
+main{max-width:640px;margin:0 auto;padding:14px 14px 80px}
+h1{font-size:20px;margin:4px 0 8px}
 h2{font-size:17px;margin:0 0 10px}
-h3{font-size:15px;margin:14px 0 6px;color:var(--mute);font-weight:600}
-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+h3{font-size:14px;margin:14px 0 6px;color:var(--mute);font-weight:600}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 label{display:block;color:var(--mute);font-size:13px;margin:10px 0 4px}
-input[type=text],input[type=password],input[type=time],input[type=number],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1a2e;color:var(--text);font:inherit}
+input[type=text],input[type=time],input[type=number],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1a2e;color:var(--text);font:inherit}
 textarea{min-height:70px;resize:vertical}
-button{font:inherit;color:var(--text);background:#22325a;border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}
+button,a.btn{font:inherit;color:var(--text);background:#22325a;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block}
 button.primary{background:var(--accent);border-color:var(--accent);color:#0b1226;font-weight:600}
 button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 button.on{background:var(--accent);border-color:var(--accent);color:#0b1226}
 button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.grow{flex:1 1 140px}
+.grow{flex:1 1 130px}
 .hidden{display:none!important}
 .status{color:var(--mute);font-size:14px;margin-top:8px;min-height:20px}
 .status.err{color:var(--bad)} .status.ok{color:var(--good)}
-.mute{color:var(--mute)} small{color:var(--mute)}
-video,audio{width:100%;border-radius:12px;background:#000;margin-top:10px}
+.mute,small{color:var(--mute)}
+video,audio{width:100%;border-radius:14px;background:#000;margin-top:10px}
 audio{background:transparent}
 .pre{white-space:pre-wrap;background:#0f1a2e;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
-/* header + tabs */
-.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.chip{background:#1d2d50;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{background:#1d2d50;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:12px}
 .tabs button{flex:1;padding:8px 4px;font-size:14px}
-/* question */
-.qbox{font-size:19px;line-height:1.4;margin:6px 0 4px}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:0 6px;margin-right:6px}
-/* live */
-.big{font-size:44px;font-variant-numeric:tabular-nums;font-weight:700;line-height:1.1}
-.big.warn{color:var(--warn)} .big.over{color:var(--bad)}
-.meter{position:relative;height:10px;border-radius:6px;margin:6px 0 2px;background:linear-gradient(90deg,var(--warn) 0 31%,var(--good) 31% 62.5%,var(--bad) 62.5% 100%)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mute);font-size:14px}
+/* record controls */
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ctl button{flex:1 1 120px;padding:14px 10px;font-size:17px}
+.big{font-size:48px;font-variant-numeric:tabular-nums;font-weight:700;line-height:1.1}
+.big.paused{color:var(--warn)}
+.meter{position:relative;height:10px;border-radius:6px;margin:8px 0 2px;background:linear-gradient(90deg,var(--warn) 0 31%,var(--good) 31% 62.5%,var(--bad) 62.5% 100%)}
 .meter i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;left:0;transition:left .4s}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px;animation:pulse 1s infinite}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--bad);margin-right:8px;animation:pulse 1s infinite}
+.paused .dot{animation:none;background:var(--warn)}
 @keyframes pulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}.meter i{transition:none}}
 .bar{height:6px;background:#0f1a2e;border-radius:4px;overflow:hidden;margin-top:8px}
 .bar>div{height:100%;width:0;background:var(--accent)}
-/* ratings */
 .rrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
 .rbtns{display:flex;gap:4px}
-.rbtns button{padding:5px 11px}
-/* takes */
-.grp{border-top:1px solid var(--line);padding:12px 0}
-.grp:first-child{border-top:0}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-th,td{text-align:left;padding:4px 4px;border-bottom:1px solid var(--line)}
-th{color:var(--mute);font-weight:500}
+.rbtns button{padding:5px 11px;border-radius:9px}
+.take{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:center}
+.take:first-child{border-top:0}
+.take .info{flex:1;min-width:0}
+.take .info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nrow{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
-.nrow button.t{padding:2px 8px;flex:0 0 auto}
+.nrow button.t{padding:2px 8px;flex:0 0 auto;border-radius:8px}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .stat div{background:#0f1a2e;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .stat b{display:block;font-size:22px}
+a.lnk{color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <div><h1>Interview practice</h1></div>
-  </div>
+  <h1>Recording hub</h1>
 
-  <!-- Sign in -->
   <section id="signin" class="hidden">
     <h2>Sign in</h2>
-    <p style="margin:0 0 12px;color:var(--mute)">Your takes are saved in a private “Interview Practice” folder in your Google Drive. This page can only see files it creates.</p>
+    <p style="margin:0 0 12px;color:var(--mute)">Recordings are saved in a private “Interview Practice” folder in your Google Drive. This page can only see files it creates.</p>
     <div class="row"><button class="primary" id="signinBtn">Sign in with Google</button></div>
     <div class="status" id="signinStatus"></div>
   </section>
@@ -87,57 +82,33 @@ th{color:var(--mute);font-weight:500}
   <div id="app" class="hidden">
     <div class="chips" id="chips"></div>
     <nav class="tabs" id="tabs">
-      <button data-tab="practice" class="on">Practice</button>
+      <button data-tab="record" class="on">Record</button>
       <button data-tab="takes">Takes</button>
       <button data-tab="progress">Progress</button>
       <button data-tab="settings">Settings</button>
     </nav>
 
-    <!-- ===== PRACTICE ===== -->
-    <div id="tab-practice">
-      <section id="noQ" class="hidden">
-        <h2>Load your DAF questions</h2>
-        <p class="mute" style="margin:0 0 8px">Open Settings, then Import questions.</p>
-        <button class="primary" id="goImport">Go to Import</button>
-      </section>
-
-      <section id="qSection">
-        <h2>Question</h2>
-        <div id="qMeta" class="mute" style="font-size:13px"></div>
-        <div class="qbox" id="qText">Pick a question below.</div>
-        <div class="row" style="margin-top:8px">
-          <button id="randBtn" class="primary">Random</button>
-          <button id="nextBtn">Next</button>
-          <button id="retryBtn">Retry same</button>
-        </div>
-        <div class="row">
-          <div class="grow"><label for="secSel">Section</label><select id="secSel"></select></div>
-          <div class="grow"><label for="qSel">Question (✓ = practised)</label><select id="qSel"></select></div>
-        </div>
-        <label for="customQ">Or type your own question</label>
-        <div class="row"><input id="customQ" type="text" class="grow" placeholder="Any question"><button id="customBtn">Use</button></div>
-      </section>
-
+    <!-- ===== RECORD ===== -->
+    <div id="tab-record">
       <section>
-        <h2>Record</h2>
         <div class="row">
-          <div class="grow"><label for="limit">Answer time</label>
-            <select id="limit"><option value="90">90 seconds</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option><option value="0">No limit</option></select></div>
-          <div class="grow"><label for="alert">At 10 s left</label>
-            <select id="alert"><option value="vib">Vibrate</option><option value="beep">Beep</option><option value="off">Off</option></select></div>
-          <div class="grow"><label for="auto">At time up</label>
-            <select id="auto"><option value="0">Keep recording</option><option value="1">Stop automatically</option></select></div>
+          <div class="grow"><label for="mode" style="margin-top:0">Mode</label>
+            <select id="mode"><option value="video">Video + audio</option><option value="audio">Audio only</option></select></div>
+          <div class="grow"><label for="label" style="margin-top:0">Label (optional)</label>
+            <input id="label" type="text" placeholder="e.g. Bihar, Anthropology"></div>
         </div>
-        <div class="row">
-          <div class="grow"><label for="mode">Mode</label><select id="mode"><option value="video">Video + audio</option><option value="audio">Audio only</option></select></div>
-          <div class="grow"><label for="quality">Video quality</label><select id="quality"><option value="480">480p (small)</option><option value="720">720p</option></select></div>
-          <div class="grow"><label for="facing">Camera</label><select id="facing"><option value="user">Front</option><option value="environment">Back</option></select></div>
-          <div class="grow"><label for="lang">Speech-to-text</label><select id="lang"><option value="en-IN">English (India)</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi</option><option value="off">Off</option></select></div>
-        </div>
+        <details>
+          <summary>More options</summary>
+          <div class="row">
+            <div class="grow"><label for="quality">Video quality</label><select id="quality"><option value="480">480p (small)</option><option value="720">720p</option></select></div>
+            <div class="grow"><label for="facing">Camera</label><select id="facing"><option value="user">Front</option><option value="environment">Back</option></select></div>
+            <div class="grow"><label for="lang">Speech-to-text</label><select id="lang"><option value="en-IN">English (India)</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi</option><option value="off">Off</option></select></div>
+          </div>
+        </details>
 
         <video id="live" class="hidden" playsinline muted></video>
 
-        <div id="livePanel" class="hidden" style="margin-top:10px">
+        <div id="livePanel" class="hidden" style="margin-top:12px">
           <div class="big" id="clock"><span class="dot"></span><span id="clockText">0:00</span></div>
           <div class="row" style="margin-top:6px">
             <span class="chip" id="fillChip">Fillers: 0</span>
@@ -149,10 +120,13 @@ th{color:var(--mute);font-weight:500}
           <div class="status" id="liveText"></div>
         </div>
 
-        <div class="row" style="margin-top:12px">
+        <div class="ctl">
           <button class="primary" id="startBtn">Start recording</button>
-          <button id="stopBtn" class="danger" disabled>Stop</button>
+          <button id="pauseBtn" class="hidden">Pause</button>
+          <button id="markBtn" class="hidden">Answer starts</button>
+          <button id="stopBtn" class="danger hidden">Stop</button>
         </div>
+        <div class="status" id="hint">Speak the question, tap “Answer starts”, then give your answer. Pause any time and resume in the same recording.</div>
 
         <div id="review" class="hidden">
           <video id="reviewVideo" controls playsinline class="hidden"></video>
@@ -160,25 +134,27 @@ th{color:var(--mute);font-weight:500}
           <h3>Rate this take</h3>
           <div id="rateNew"></div>
           <label for="transcript">Transcript (you can correct it)</label>
-          <textarea id="transcript" style="min-height:110px" placeholder="Your spoken answer appears here after you stop"></textarea>
+          <textarea id="transcript" style="min-height:120px" placeholder="Your spoken words appear here after you stop"></textarea>
           <div class="status" id="stats"></div>
-          <label for="note">Note for this take</label>
+          <label for="note">Note</label>
           <textarea id="note" placeholder="What to work on"></textarea>
           <div class="row" style="margin-top:10px">
             <button class="primary" id="uploadBtn">Save to Drive</button>
-            <button id="fuBtn">Save + board follow-up</button>
-            <button id="fbBtn">AI feedback</button>
             <button id="discardBtn" class="danger">Discard</button>
           </div>
           <div class="bar hidden" id="bar"><div id="barFill"></div></div>
+          <h3>Analyse with AI</h3>
+          <div class="row">
+            <button data-ai="copy" data-p="r">Copy prompt</button>
+            <button data-ai="share" data-p="r">Share recording</button>
+          </div>
+          <div class="row" style="margin-top:8px"><small>Open:</small>
+            <a class="lnk" target="_blank" rel="noopener" href="https://claude.ai/new">Claude</a>
+            <a class="lnk" target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPT</a>
+            <a class="lnk" target="_blank" rel="noopener" href="https://gemini.google.com/app">Gemini</a></div>
+          <div class="status" id="rAiMsg"></div>
         </div>
         <div class="status" id="status"></div>
-      </section>
-
-      <section id="fbBox" class="hidden">
-        <h2>AI feedback</h2>
-        <div class="status" id="fbMsg"></div>
-        <div class="pre hidden" id="fbText"></div>
       </section>
     </div>
 
@@ -195,13 +171,17 @@ th{color:var(--mute);font-weight:500}
         <div class="row"><input id="dNoteIn" type="text" class="grow" placeholder="Note for the current moment"><button id="dNoteAdd">Add at <span id="dNoteT">0:00</span></button></div>
         <div id="dNotes"></div>
         <h3>Transcript</h3><div class="pre" id="dTrans"></div>
-        <div class="row" style="margin-top:10px">
-          <button id="dFb">AI feedback</button>
-          <button id="dRetry" class="primary">Retry this question</button>
+        <h3>Analyse with AI</h3>
+        <div class="row">
+          <button data-ai="copy" data-p="d">Copy prompt</button>
+          <button data-ai="share" data-p="d">Share recording</button>
           <button id="dDel" class="danger">Delete take</button>
         </div>
-        <div class="status" id="dStatus"></div>
-        <div class="pre hidden" id="dFbOut" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:8px"><small>Open:</small>
+          <a class="lnk" target="_blank" rel="noopener" href="https://claude.ai/new">Claude</a>
+          <a class="lnk" target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPT</a>
+          <a class="lnk" target="_blank" rel="noopener" href="https://gemini.google.com/app">Gemini</a></div>
+        <div class="status" id="dAiMsg"></div>
       </section>
       <section>
         <div class="row"><h2 class="grow" style="margin:0">My takes</h2><button id="refreshBtn">Refresh</button></div>
@@ -211,7 +191,7 @@ th{color:var(--mute);font-weight:500}
 
     <!-- ===== PROGRESS ===== -->
     <div id="tab-progress" class="hidden">
-      <section><h2>Overview</h2><div class="stat" id="pStats"></div><div class="status" id="pPlan"></div></section>
+      <section><h2>Overview</h2><div class="stat" id="pStats"></div></section>
       <section><h2>Average score by day</h2><div id="chartScore"></div></section>
       <section><h2>Filler words per 100 words</h2><div id="chartFill"></div></section>
       <section><h2>Speaking pace (words per minute)</h2><div id="chartPace"></div></section>
@@ -220,36 +200,15 @@ th{color:var(--mute);font-weight:500}
     <!-- ===== SETTINGS ===== -->
     <div id="tab-settings" class="hidden">
       <section>
-        <h2>Import questions</h2>
-        <p class="mute" style="margin:0 0 6px;font-size:14px">Your DAF questions are already built in. Import only to replace them: open the Google Doc, select all, copy, paste below (or choose a .txt export). It is saved to your Drive.</p>
-        <input type="file" id="qFile" accept=".txt,.md,text/plain">
-        <label for="qPaste">Or paste the text here</label>
-        <textarea id="qPaste" style="min-height:90px"></textarea>
-        <div class="row" style="margin-top:10px"><button class="primary" id="qImport">Import</button></div>
-        <div class="status" id="qStatus"></div>
-      </section>
-      <section>
-        <h2>AI feedback (Gemini)</h2>
-        <p class="mute" style="margin:0 0 6px;font-size:14px">A key is already built in. Paste your own below only to replace it. Without any key, the page copies a prompt for you to paste into Claude.</p>
-        <label for="gkey">Gemini API key</label>
-        <input id="gkey" type="password" autocomplete="off" placeholder="AIza...">
-        <label for="gmodel">Model</label>
-        <input id="gmodel" type="text" placeholder="gemini-3.5-flash-lite">
-        <div class="row" style="margin-top:10px"><button class="primary" id="gsave">Save</button><button id="gtest">Test</button></div>
-        <div class="status" id="gStatus"></div>
-      </section>
-      <section>
         <h2>Daily plan</h2>
-        <label for="goal">Answers per day (goal)</label>
+        <label for="goal">Recordings per day (goal)</label>
         <input id="goal" type="number" min="1" max="50">
         <label for="remTime">Reminder time</label>
         <input id="remTime" type="time" value="20:00">
         <div class="row" style="margin-top:10px"><button id="calBtn" class="primary">Add daily reminder to Google Calendar</button></div>
         <div class="status">Repeats every day until 10 January 2027.</div>
       </section>
-      <section>
-        <div class="row"><button id="signoutBtn">Sign out</button></div>
-      </section>
+      <section><div class="row"><button id="signoutBtn">Sign out</button></div></section>
     </div>
   </div>
 </main>
@@ -261,19 +220,7 @@ th{color:var(--mute);font-weight:500}
   const CLIENT_ID = '659164679949-0lsetu58glghsdf6h9n6hht0b61l7tte.apps.googleusercontent.com';
   const SCOPE = 'https://www.googleapis.com/auth/drive.file';
   const FOLDER_NAME = 'Interview Practice';
-  const GEMINI_KEY = 'AQ.Ab8RN6LaWOIFO8sUkTU8ww9LsK6qOEGXTTjOsgaYU6CUFispVA';
-  const DAF_TEXT = "# 1. Opening and introduction\n1. Tell us about yourself in two minutes.\n2. You are already a Group A officer guarding the border. Why do you want to move to the civil services?\n3. Take us through one ordinary day at your battalion in Mirthi.\n4. What is your biggest strength, and which weakness has your service exposed?\n5. Who has influenced you the most?\n6. You share your name with a leader who was Chief Minister of Bihar for close to two decades and moved to the Rajya Sabha in 2026. Has the name been a burden or a blessing?\n# 2. Interlinkages in your profile\n7. Sainik School, NDA and CDS interviews, and now the ITBP. Your whole journey points to the uniform. Why is the IAS your first preference and not the IPS?\n8. You studied science in Class 12, French at JNU and chose Anthropology as your optional. Is there a thread, or did you keep changing your mind?\n9. You hold a degree in French, yet the Indian Foreign Service is your fourth preference, below IRS (Customs). Why?\n10. The country spent public money training you as an ITBP officer. You joined in September 2025 and intimated your department about CSE 2026 in February 2026. Is this fair to the force?\n11. An Assistant Commandant gives orders that are obeyed at once. A District Magistrate has to persuade elected representatives, unions and the press. Can you make that shift?\n12. You want Bihar as your home cadre. Your working life so far has been in the high Himalaya. What do you know of Bihar's administration from the inside?\n13. Your home town Sonbarsa sits on the open Nepal border guarded by the SSB. You guard the closed China border with the ITBP. What does the comparison teach you?\n14. As an anthropologist, how do you see the Rung and Bhotia communities of Darma and Vyas, among whom you serve?\n15. You read Hindi social realism, which often shows the official as an oppressor of the poor. You now want to be that official. How do you reconcile the two?\n16. Trekking alone at 17,000 feet, journaling and reading poetry are solitary pursuits. Administration is a people-facing job. Are you an introvert?\n17. You scored a perfect 10 CGPA in Class 10 and 87.4% in Class 12, but 61.9% in graduation. What happened at JNU?\n18. You handled waste in border outposts. The Prime Minister praised Sitamarhi's 'Waste to Wealth' initiative in Mann Ki Baat in 2026. What would you carry from the outposts to your home district?\n19. You have preferred IRS (Customs and Indirect Taxes) third, above the IFS. Does growing up in a border town explain this?\n20. A French graduate from JNU could have joined an embassy, a multinational firm or taught. Why did you pick the paramilitary?\n21. Your optional studies tribes and culture, your job is security. Has Anthropology ever helped you on duty?\n22. You have faced UPSC interview boards for NDA, CDS, CAPF and the Civil Services. What changed this time?\n# 3. Home state: Bihar\n24. The state government marked its first hundred days on 25 July 2026 and has spoken of drawing investment worth Rs 5 lakh crore. Why has industry stayed away from Bihar for so long?\n25. National Health Accounts 2023-24 show Bihar with the lowest per capita government health spending, Rs 1,126 against the national Rs 2,959. As a Bihar cadre officer, how would you improve health outcomes with limited money?\n26. Why does Bihar remain among the poorest states despite a decade of high growth rates?\n27. Bihar has demanded special category status for years. Is the demand justified?\n28. Migration is called both Bihar's safety valve and its shame. Which is it?\n29. Bihar has had prohibition since April 2016. Has it worked?\n30. Bihar published a caste survey in 2023, and the Census of 2027 will count castes nationally for the first time since 1931. What should be done with such data?\n31. North Bihar floods almost every year. Is the answer more embankments?\n32. Bihar and Jharkhand settled their 25-year-old dispute over Sone river water through an inter-state agreement in 2026. What does this teach about resolving water disputes?\n33. The Centre is considering a special session to pass a Delimitation Bill that would raise Lok Sabha strength up to 850 and bring in 33% reservation for women. Bihar stands to gain seats. Is that fair to southern states?\n34. Bihar Forest Department floated a tender in 2026 for cottages and a helipad inside Bhimbandh Wildlife Sanctuary. How do you balance tourism and conservation?\n35. A tigress from Valmiki Tiger Reserve was moved to Buxa in West Bengal in October 2026. What does this say about conservation in Bihar?\n36. Ranivas Mound at Kesariya in East Champaran was declared a site of national importance in November 2026. Bihar has Nalanda, Bodh Gaya, Vaishali and Rajgir. Why does it draw so few tourists compared with its heritage?\n37. Bihar is one of six states with a Legislative Council. Is the second chamber useful or a parking place for defeated politicians?\n38. Your father retired as a teacher. A recent study says a child in an average government primary school gets only about 85 hours of real learning a year against 800 to 900 prescribed. Why?\n39. In June 2026 the Bihar government barred government school teachers from teaching at coaching centres. Why has coaching become a parallel system in Bihar?\n40. Paper leaks have troubled recruitment examinations in Bihar and elsewhere. What would you do as the officer in charge of an examination?\n41. Makhana got a national board in the Union Budget of 2025. What else from Bihar deserves such attention?\n42. In November 2026 the Bihar government suspended 15 officials for negligence in handling public grievances. Is suspension the right way to improve grievance redress?\n43. Bihar's Jeevika self-help groups are often cited as a success. What have they changed?\n44. Bihar gave India Champaran, Jayaprakash Narayan's movement and Karpoori Thakur, who was awarded the Bharat Ratna in 2024. What does this political tradition mean to you as a future officer?\n## Sitamarhi and Sonbarsa\n45. Describe Sitamarhi district to a person who has never been to Bihar.\n46. A grand temple of Sita is being built at Punaura Dham at a cost of about Rs 890 crore, with the foundation laid in August 2025 and completion targeted for December 2028. Should the state spend public money on a temple?\n47. How can Sitamarhi gain from the Ramayana circuit linking Ayodhya, Punaura Dham and Janakpur in Nepal, which is about 40 km away?\n48. Sonbarsa is a border bazaar facing Nepal's Sarlahi district. What does daily life on an open border look like?\n49. Sitamarhi is hit by floods from the Bagmati and Adhwara rivers almost every monsoon. As District Magistrate, what would your flood plan have?\n50. Human trafficking of girls and children is reported along the Sitamarhi border. How would you tackle it?\n51. Bihar has prohibition and Nepal does not. What does that do to a border block like Sonbarsa?\n52. Sitamarhi has among the lowest literacy levels and highest out-migration in Bihar. Which one intervention would you choose first?\n53. Your district is identified with Sita. What does the character of Sita mean in today's debate on women's rights?\n54. The Prime Minister mentioned Sitamarhi's 'Waste to Wealth' initiative in Mann Ki Baat in 2026. Why do such local successes rarely scale up?\n55. What are the security concerns specific to the Bihar stretch of the Nepal border?\n56. Sugar mills once ran in this region. Why did they close and can they be revived?\n57. If you became the Sub-Divisional Officer of your own home sub-division, how would you handle relatives and old friends who come with requests?\n58. Which problem of Sonbarsa from your childhood is still unsolved?\n## Nepal and the open border\n59. Nepal's Prime Minister Balendra Shah visited Delhi on 22 and 23 November 2026, his first bilateral visit after taking office in March 2026. What were the main outcomes?\n60. Mr Shah came to power after a youth uprising and at first declined to meet India's Foreign Secretary. How should India deal with a new generation of Nepali leaders?\n61. The two countries have agreed to build special economic zones or industrial parks near the border. What could this mean for districts like Sitamarhi?\n62. Nepal stopped Gorkha recruitment into the Indian Army after the Agnipath scheme. India revised Agnipath in November 2026. Could this reopen the door?\n63. What is the Kalapani, Lipulekh and Limpiyadhura dispute, and how close is your battalion's area to it?\n64. Should India revise the 1950 Treaty of Peace and Friendship with Nepal?\n65. Nepal became the first beneficiary of the global Fund for responding to Loss and Damage in 2026, after the Langtang ice and rock collapse of August 2026 sent a flood down the Bhote Koshi. Why does this matter to Bihar?\n66. Is China's growing presence in Nepal a threat to India?\n67. Would you favour fencing or regulating the India-Nepal border?\n68. India linked UPI with Nepal's payment system and agreed in 2026 to speed up cross-border retail payments. How will that help border residents?\n## Mother tongue: Bajjika\n69. Your mother tongue is Bajjika. Where is it spoken and how is it different from Maithili and Bhojpuri?\n70. Maithili was added to the Eighth Schedule in 2003. Should Bajjika, Bhojpuri and Magahi also be included?\n71. In the Census, Bajjika speakers are mostly counted under Hindi. Does that harm the language?\n72. The National Education Policy 2020 asks for teaching in the mother tongue up to at least Class 5. Is that practical for a language like Bajjika?\n73. Tell us about a folk song, proverb or tradition in Bajjika that has stayed with you.\n74. In October 2026 the government approved five Centres of Excellence for classical languages. Does state support actually save languages?\n75. You speak Bajjika, Hindi, English and French. Which language do you think in, and which will you use with the people of your district?\n76. Does the spread of standard Hindi threaten Bihar's own languages?\n# 4. Education\n## Graduation: B.A. (Hons) French\n77. Why did a science student from a Sainik School choose French for graduation?\n78. What does a B.A. (Hons) in French at JNU actually teach, beyond the language?\n79. How fluent is your French today, after more than a year in the mountains?\n80. Which French writer or thinker has influenced you, and why?\n81. Liberty, equality and fraternity appear in the Preamble of our Constitution. Did we borrow them from France?\n82. France follows a strict form of secularism called laicite and has banned religious symbols in state schools. India follows a different model. Which suits a diverse society better?\n83. Is studying a foreign language at a public university a good use of taxpayers' money?\n84. How does translation between French and Hindi help Indian literature?\n## Jawaharlal Nehru University\n85. What did JNU give you that a regular college would not have?\n86. JNU is often described in the media as a campus of protest. What was your experience as a student?\n87. In 2026 the JNU students' union held a referendum seeking the Vice-Chancellor's resignation, and teachers and students alleged irregularities in faculty recruitment, which the Vice-Chancellor rejected. How should such disputes in a university be resolved?\n88. JNU featured among the world's top 50 in some subjects in the QS subject rankings released in March 2026, yet Indian universities slipped in the QS Asia rankings later in the year. Why do our universities struggle in rankings?\n89. Students went on hunger strike in October 2026 asking for JNU's own entrance examination to be restored in place of the common test. Is a common entrance test good for universities?\n90. Should student union elections be held in every university?\n91. What is the limit of free speech on a campus?\n92. JNU has a deprivation point system in admissions for students from backward districts and for women. Is that a good model?\n93. You came from a border block of Bihar to an elite Delhi campus. Did you ever feel out of place?\n94. JNU is named after Nehru. Which idea of Nehru do you find most relevant today, and which do you disagree with?\n## Sainik School Balachadi\n95. How did a boy from Sitamarhi end up at a Sainik School in Jamnagar, Gujarat?\n96. What is the purpose of Sainik Schools, and who runs them?\n97. Balachadi sheltered Polish children during the Second World War. What do you know of that story?\n98. The government is opening 100 new Sainik Schools in partnership with private bodies and NGOs. Do you support this?\n99. Girls have been admitted to Sainik Schools since 2021-22. How did that change, or how would it change, a school like yours?\n100. You appeared before the Services Selection Board for the NDA twice and for the CDS and were not recommended. What did those experiences teach you?\n101. Does a boarding school from Class 6 make a child disciplined or just obedient?\n102. You scored a perfect CGPA in Class 10 and studied both Biology and Mathematics in Class 12. Why did you not take up medicine or engineering?\n103. What did living in Gujarat for seven years teach you about that state, compared with Bihar?\n# 5. Optional subject: Anthropology\n104. Why did you choose Anthropology, when you had studied neither it nor any social science before?\n105. Define Anthropology for a layman in two sentences.\n106. How is Anthropology useful to a District Magistrate or a Superintendent of Police?\n107. What is a tribe? The Constitution does not define it. How are Scheduled Tribes identified?\n108. Isolation, assimilation or integration. Which approach to tribes has India followed, and was it right?\n109. Which Scheduled Tribes live in Bihar, and what are their concerns?\n110. Tell us about the Van Raji, a Particularly Vulnerable Tribal Group that lives in the very district where you serve.\n111. What do the Forest Rights Act, 2006 and PESA, 1996 promise, and why is their record mixed?\n112. What is the difference between the Fifth and Sixth Schedules?\n113. Is caste a uniquely Indian institution? How do anthropologists explain why it has survived?\n114. Is race a scientific concept?\n115. What is anthropometry, and where is it used in policing and sports?\n116. How did anthropological knowledge help the state during the pandemic or in disasters?\n## Developments of recent months\n117. The Vice-President, writing on Janjatiya Gaurav Diwas on 15 November 2026, described the growth of Eklavya Model Residential Schools. What is their design, and do residential schools help or uproot tribal children?\n118. For the first time, the Census of 2027 is expected to count denotified and nomadic tribes, and the Tribal Affairs Ministry has asked for separate enumeration of PVTGs. Why does counting matter?\n119. Protests continue in Arunachal Pradesh against the Siang Upper Multipurpose Project, which the government calls a national project to counter China's mega dam upstream. How do you weigh security against indigenous rights?\n120. Nagaland asked the Centre in 2026 to withdraw the Protected Area Permit regime before the Hornbill Festival. What is the difference between the Protected Area Permit and the Inner Line Permit?\n121. Ladakh groups objected to the announcement of elections in 2026 and continue to seek statehood and Sixth Schedule protection. As a student of Anthropology who serves on the same frontier, what is your view?\n122. A fossil jaw found on the Narmada in Raisen district in November 2026 may belong to an extinct straight-tusked elephant, Palaeoloxodon namadicus. Why is the Narmada valley important to anthropologists?\n123. Two offshore mineral blocks were notified near Great Nicobar in September 2026, on top of the large port project. What is at stake for the Shompen and the Nicobarese?\n124. A recent article asked whether legal guarantees are enough to end untouchability. What is your answer as a student of society?\n125. A plea before the Supreme Court in 2026 seeks to reopen the debate on gender identity and biological sex. What does Anthropology say about gender?\n126. The International Court of Justice held Myanmar responsible for genocide against the Rohingya in November 2026. How does an anthropologist look at ethnic conflict?\n## Recurring questions\n127. Should the Sentinelese be left completely alone?\n128. Are tribal development and conservation of forests in conflict?\n129. Many tribal communities are converting to organised religions or being claimed by them. Should the state be concerned?\n130. Is Naxalism a tribal problem? The government says it has largely succeeded against it.\n131. What can DNA studies tell us about the peopling of India, and why is the subject politically sensitive?\n132. What is the difference between culture and civilisation?\n133. How would you use Anthropology to improve vaccination or institutional delivery in a reluctant community?\n134. Is displacement for dams and mines ever justified?\n135. Which anthropologist's work do you admire most?\n136. What is cultural relativism, and where must an administrator draw the line?\n# 6. French, France and the Francophone world\n137. Where does the India-France relationship stand in 2026?\n138. India has approved the purchase of 114 Rafale fighters, most to be built in India. Why does India trust France so much in defence?\n139. What is TRISHNA, and what is the history of India-France space cooperation?\n140. France has been pushed out of Mali, Burkina Faso and Niger in recent years. What went wrong for France in the Sahel?\n141. How many people speak French, and what is the Organisation internationale de la Francophonie?\n142. Puducherry and Chandernagore were French until the 1950s. What traces of France remain in India?\n143. France is a resident power in the Indian Ocean with Reunion and Mayotte. How does that help India?\n144. France supports India for a permanent seat on the UN Security Council. Is the seat likely in the near future?\n145. The India-EU trade deal is in the news. What does France want from it, and what does India want?\n146. If you were posted to a French-speaking African country as a diplomat, what would be your first three priorities?\n# 7. Work experience: Assistant Commandant, ITBP\n147. What is the ITBP, when was it raised, and what does the 'GD' in Assistant Commandant (GD) mean?\n148. What are your duties as a company-level officer in the 7th Battalion?\n149. Why do we need the ITBP on the China border when the Army is there?\n150. Why are the BSF, SSB and ITBP kept separate? Why not merge them into one border guarding force?\n151. Who heads the ITBP today, and why do IPS officers head a force whose own officers serve their whole careers in it?\n152. The Supreme Court in May 2025 asked for IPS deputation in the CAPFs to be reduced progressively. Parliament then passed the Central Armed Police Forces (General Administration) Act in 2026. What is the dispute now?\n153. The outgoing Director General said in October 2026 that the ITBP has raised drone platoons and is building bunkers along the LAC. How is technology changing border guarding?\n154. The ITBP is setting up all-women border outposts on the LAC. Can women serve in such posts?\n155. India and China disengaged at friction points in eastern Ladakh and resumed patrolling in October 2024. Full de-escalation is still awaited. Can the two countries coexist peacefully?\n156. An IL-76 heavy-lift aircraft landed at the Nyoma airbase at 13,629 feet in November 2026. Why does border infrastructure matter so much?\n157. What is the Vibrant Villages Programme, and is it working where you serve?\n158. With the Agnipath revision of November 2026, Agniveers lose the reservation in the CAPFs that was promised earlier. How do you see this from inside a CAPF?\n159. Stress, suicides and voluntary retirement are concerns in the CAPFs. As a young officer, what would you do for your men?\n160. Should CAPF personnel get the Old Pension Scheme and the status of 'armed forces of the Union'?\n161. The Kailash Mansarovar Yatra ran through Lipulekh again in 2026. What is the ITBP's role in it?\n162. Tell us about one difficulty of serving at high altitude that civilians do not understand.\n## Pithoragarh and Uttarakhand\n163. Describe Pithoragarh district and its strategic importance.\n164. Of the 13 high-risk glacial lakes identified in Uttarakhand, six are in Pithoragarh. How serious is the danger?\n165. Asia's high mountains are warming at nearly twice the global average. Should there be a pause on big projects in the Himalaya?\n166. Uttarakhand goes to the polls in early 2027. The state announced the Baini Bhuli scheme in November 2026 to give Rs 20,000 each to 5.23 lakh women. Are such transfers welfare or freebies?\n167. Uttarakhand was the first state to implement a Uniform Civil Code, in January 2025. What is your view of it?\n168. Hill villages of Uttarakhand are emptying. Why does that worry a border guarding officer?\n169. Adi Kailash and Om Parvat have seen a surge of tourists since the road reached the Vyas valley. Is that good for the valley?\n170. What did the Dharali flash flood and other recent disasters in Uttarakhand reveal about our preparedness?\n171. Six states signed the Kishau Multipurpose Project agreement in September 2026. What is the project?\n172. Compare the administration you have seen in Uttarakhand with what you remember of Bihar.\n# 8. Service preferences and cadre\n173. Your order is IAS, IPS, IRS (Customs and Indirect Taxes), IFS. Explain the logic of this order in one minute.\n174. If you get the IPS, you may one day return to the ITBP on deputation as a senior officer. How would your former colleagues in the cadre see you?\n175. What can a District Magistrate do for border security that a battalion commander cannot?\n176. If you are allotted IRS (Customs), how would you check smuggling on the Nepal border without hurting honest traders?\n177. You have placed DANICS eighth, above several Group A services. Why?\n178. You have opted for your home cadre. What if you are allotted a cadre in the Northeast or the South?\n179. Is it healthy for an officer to serve in his home state, among his own caste and kin networks?\n180. What is the one reform you would bring to the civil services if you could?\n181. Why should we select you when the ITBP will lose a trained officer?\n# 9. Positions of responsibility and achievements\n## Officer Incharge, High Altitude Waste Management and Disposal in Border Outposts\n182. What exactly did you do as Officer Incharge of waste management in the border outposts?\n183. Why is waste so much harder to manage at high altitude than in the plains?\n184. What kinds of waste does a border outpost generate, and which is the most difficult?\n185. The Solid Waste Management Rules, 2026 came into force on 1 April 2026 and require four-stream segregation at source. How do they apply to a remote post or a hill village?\n186. Kedarnath introduced a 'Carry Me Back' policy in 2026 that gives pilgrims bags to bring their dry waste down. Would that work on the Adi Kailash or Kailash Mansarovar routes?\n187. Nepal requires Everest climbers to bring back at least 8 kg of waste each. Should India make such a rule for trekkers and expeditions?\n189. What was the most stubborn problem you faced in this responsibility, and how did you solve it?\n190. Is waste an administrative problem or a behavioural problem?\n191. Navi Mumbai was named India's cleanest city in the latest Swachh Survekshan. What stops towns in Bihar from doing the same?\n192. What does your waste work tell us about the kind of administrator you will be?\n1. Describe your actual initiative. What was the problem, what did you do and what changed?\n2. What kinds of waste are generated at border outposts?\n3. Why is waste disposal harder above 10,000 ft? Consider freezing, low decomposition and logistics.\n4. What are the relevant rules, such as the Solid Waste Management Rules 2016, and does the Army or ITBP follow separate protocols?\n5. What happens to non-biodegradable waste at these outposts?\n7. How would you scale this across ITBP, or to civilian trekking routes like Adi Kailash?\n8. Mt. Everest has become a \"garbage dump\". What should India learn from that?\n10. What is the role of local communities such as the Bhotiyas in waste management?\n## Gold Medal, Inter Sainik School Volleyball Tournament\n193. Tell us about the gold medal. Which position did you play, and what was your role in the team?\n194. Explain the basic rules of volleyball to someone who has never played.\n195. India's men won a first-ever bronze at the AVC Men's Cup in 2026 and then lost the Asian Games quarter-final to Pakistan on 1 October 2026 after topping their pool. What holds Indian volleyball back?\n196. Volleyball is played in almost every village and every paramilitary camp. Why has it not become a big professional sport in India?\n197. What did a team sport teach you that the classroom did not?\n198. Who invented volleyball, and when did it enter the Olympics?\n199. Do you still play, and do your jawans play with you?\n200. Should sports quota recruitment in the forces and the government continue?\n201. India is bidding for the 2036 Olympics and will host the Commonwealth Games in Ahmedabad in 2030. Is hosting worth the cost for a country with our needs?\n## NCC 'B' Certificate\n202. What is the NCC, and what does a 'B' Certificate signify?\n203. What is your most vivid memory from an NCC camp?\n204. Should NCC or some form of national service be made compulsory for all students?\n205. The government decided to expand the NCC in border and coastal districts. Why there?\n206. With Agnipath and its 2026 revision, does the NCC still matter as a route into the forces?\n207. Critics say the NCC promotes militarisation of young minds. Do you agree?\n208. How could the NCC be used in a district during floods?\n209. You have seen the NCC as a cadet and now see it as an officer. What would you change?\n# 10. Hobbies and interests\n## Himalayan treks: Pin Parvati Pass\n210. Describe the Pin Parvati trek. Where does it start and end, and what makes it hard?\n211. What changes in landscape and culture did you notice on crossing from Kullu into Spiti?\n212. The trek passes two protected areas. Which are they and what do they protect?\n213. Trekkers have died on high passes in Himachal Pradesh and Uttarakhand in recent years. Should high-altitude trekking be regulated?\n214. Is trekking a sport, a hobby or an escape for you?\n215. What is acute mountain sickness, and how do you prevent it?\n216. What has the mountain taught you that will help you as an administrator?\n217. Which Indian mountaineer do you admire?\n## Darma and Vyas valleys\n218. You have written that you 'explored' the Darma and Vyas valleys. Was that on duty or on leave, and what did you see?\n219. Who are the Rung people of these valleys, and how do they live?\n220. Why are these valleys strategically sensitive?\n221. India and Nepal opened a motorable bridge at Dharchula in November 2026. How do people on the two banks of the Kali relate to each other?\n222. Should a civilian need a permit to visit these valleys?\n223. India and China agreed in 2025 to reopen border trade through Lipulekh, Shipki La and Nathu La. Does such border trade matter any more?\n224. If you were the District Magistrate of Pithoragarh, how would you develop these valleys without spoiling them?\n225. What is the one image from these valleys that you will carry for life?\n## Hindi social realism literature\n226. What do you mean by social realism in Hindi literature?\n227. Which of Premchand's works has stayed with you the most, and why?\n228. Phanishwar Nath Renu came from Purnia in your own state. What is special about Maila Anchal?\n229. Nagarjun wrote in both Hindi and Maithili. What did he write about?\n230. Is social realism still alive in Hindi writing, or has the market killed it?\n231. Geetanjali Shree's Ret Samadhi won the International Booker Prize in 2022 in translation. Does Hindi literature need English to be noticed?\n232. Can a novel change society, or does it only describe it?\n233. Should civil servants read fiction? Our training academies teach law and management.\n234. If you could put one Hindi book in the hands of every probationer at the Academy, which would it be?\n## Humanist poetry\n235. What is humanist poetry, and which poets do you read?\n236. Ramdhari Singh Dinkar was from Bihar and is called the national poet. Is he a poet of war or of peace?\n237. Recite or describe a few lines of a poem that you turn to in difficult moments.\n238. Kabir questioned both the pandit and the mullah six centuries ago. Is he relevant to an officer handling communal tension?\n239. Do you write poetry yourself?\n240. A humanist feels for every individual. A commander may have to order men into danger. How do you hold both?\n241. Nirala wrote of a woman breaking stones on a road in Allahabad. Why does a poem about one labourer still matter?\n242. Poetry is being pushed out of school syllabi and reading habits. Does that loss matter for a democracy?\n## Reflective journaling\n243. What is reflective journaling, and how is it different from keeping a diary?\n244. Since when have you been writing, and what made you start?\n245. Has your journal ever changed a decision or corrected a mistake of yours?\n246. Marcus Aurelius wrote his Meditations as a private journal while commanding armies on a frontier. What can an officer learn from it?\n247. Does a serving officer in a sensitive posting take a risk by writing a private journal?\n248. Would you publish your journal or memoirs after retirement?\n249. Should officers be required to keep a reflective record as part of training?\n250. Do you write by hand or on a phone, and does it matter?\n251. Many people now use AI tools as a journal or a confidant. Is that healthy?\n252. What did your journal say on the night before this interview?\n# 11. Situations\n253. You are the Sub-Divisional Officer at a border sub-division in Sitamarhi. The SSB seizes a truck of subsidised fertiliser headed for Nepal. A local leader arrives with a crowd and demands its release. What do you do?\n254. You are District Magistrate of Sitamarhi. Heavy rain in Nepal is forecast and the Bagmati embankment has a weak stretch near a crowded village. Villagers refuse to leave their cattle. How do you act in the next twelve hours?\n255. At your outpost a jawan is denied leave for his sister's wedding because of a shortage of men. He stops eating and speaking. What do you do as his company commander?\n256. During the tourist season a group arrives at Gunji without valid permits. One of them claims to be related to a senior official and threatens you. How do you respond?\n257. As Superintendent of Police, you receive a report that a Dalit family in a village has been stopped from using a public well. The village head asks you to 'settle it quietly'. What will you do?\n258. Your senior asks you to certify that waste from the posts has been disposed of as per rules, when you know part of it was dumped in a ravine. What do you do?\n259. You are District Magistrate in a district near the Nepal border. A rumour spreads on social media that children are being kidnapped by outsiders, and a mob has surrounded two Nepali labourers. What are your first steps?\n260. As Assistant Collector of Customs at a land border station, you find that your own staff allow small consignments to pass for a fee, and local traders treat it as normal. How will you clean it up?\n261. A glacial lake warning is received for a valley where a village festival with two thousand visitors is under way. The warning may be a false alarm. Do you stop the festival?\n262. You are posted in a tribal district. A mining company with all clearances is to begin work, but the Gram Sabha says its consent was recorded falsely. The state government wants work to start this month. What will you do?\n# 12. Closing questions\n263. What will you do if you are not selected this year?\n264. Ten years from now, which decision of yours as an officer would you want people to remember?\n265. Shenzhen hosted a meeting of the leaders of the United States, Russia and China on 19 November 2026. What does such a meeting of three great powers mean for India?\n266. The war around Iran pushed up prices of oil, gas, fertiliser and edible oil in 2026, and COP31 ended without an agreement in November. Which worries you more as a future administrator, energy security or climate change?\n267. Is there any question you expected today that we did not ask?\n268. Do you want to say anything to the board before you leave?\n";
   const INTERVIEW = new Date(2027, 0, 13);
-  const PRACTICE_END = new Date(2027, 0, 10);
-  const FALLBACK_FU = [
-    'Can you give one specific example from your own experience?',
-    'What is the strongest argument against your view?',
-    'How would you implement this on the ground, with limited resources?',
-    'What risks do you see, and how would you manage them?',
-    'Why do you say so? What evidence supports it?',
-    'If you were the District Magistrate, what would you do first?',
-    'Who would oppose this, and how would you handle them?'
-  ];
 
   const $ = id => document.getElementById(id);
   const store = {
@@ -285,19 +232,16 @@ th{color:var(--mute);font-weight:500}
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
   function setStatus(msg, cls, el){ const s = $(el || 'status'); s.textContent = msg || ''; s.className = 'status' + (cls ? ' ' + cls : ''); }
-  function hash(str){ let h = 5381; for(let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   const dayKey = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  const clean = s => String(s || '').replace(/\*\*/g, '').replace(/^#+\s*/gm, '');
 
-  let _dq = null; const defaultQs = () => _dq || (_dq = parseQuestions(DAF_TEXT));
-  const gkey = () => store.get('ip_gkey') || GEMINI_KEY;
   // ===================== STATE =====================
   let token = null, tokenExp = 0, tokenClient = null, folderId = null;
-  const state = { qs: [], section: 'all', cur: null, takes: [], metaIds: {}, qFileId: null, detail: null, detailMeta: null };
-  let stream = null, recorder = null, chunks = [], blob = null, blobMime = '', startTs = 0, tick = null;
-  let sr = null, srWant = false, finalText = '', interimText = '', recDur = 0, samples = [], alerted = {};
-  let reviewUrl = null, curStamp = '', savedStamp = '', curFu = null, audioCtx = null, playUrl = null;
-  let newRating = [0,0,0];
+  const state = { takes: [], metaIds: {}, detail: null, detailMeta: null, detailBlob: null };
+  let stream = null, recorder = null, chunks = [], blob = null, blobMime = '', tick = null;
+  let recState = 'idle', accum = 0, segStart = 0;
+  let sr = null, srWant = false, finalText = '', interimText = '', samples = [], lastSec = -1;
+  let markIdx = null, markT = 0, recDur = 0;
+  let reviewUrl = null, curStamp = '', savedStamp = '', playUrl = null, newRating = [0,0,0];
 
   // ===================== AUTH =====================
   function initTokenClient(){
@@ -339,9 +283,7 @@ th{color:var(--mute);font-weight:500}
     }
     return r;
   }
-  function route(){
-    show('signin', !token); show('app', !!token);
-  }
+  function route(){ show('signin', !token); show('app', !!token); }
 
   // ===================== DRIVE =====================
   const DRIVE = 'https://www.googleapis.com/drive/v3/files';
@@ -366,16 +308,14 @@ th{color:var(--mute);font-weight:500}
   function uploadResumable(file, metadata, onProgress){
     return new Promise(async (resolve, reject) => {
       try{
+        const type = (file.type || 'application/octet-stream').split(';')[0];
         const init = await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': (file.type || 'application/octet-stream').split(';')[0] },
-          body: JSON.stringify(metadata)
+          method: 'POST', headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': type }, body: JSON.stringify(metadata)
         });
         const loc = init.headers.get('Location');
         if(!loc) throw new Error('No upload location returned');
         const xhr = new XMLHttpRequest();
-        xhr.open('PUT', loc);
-        xhr.setRequestHeader('Content-Type', (file.type || 'application/octet-stream').split(';')[0]);
+        xhr.open('PUT', loc); xhr.setRequestHeader('Content-Type', type);
         xhr.upload.onprogress = e => { if(e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
         xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve(JSON.parse(xhr.responseText)) : reject(new Error('Upload failed (' + xhr.status + ')'));
         xhr.onerror = () => reject(new Error('Network error during upload'));
@@ -383,126 +323,33 @@ th{color:var(--mute);font-weight:500}
       }catch(e){ reject(e); }
     });
   }
-  async function updateJson(fileId, obj){
-    await api('https://www.googleapis.com/upload/drive/v3/files/' + fileId + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
-  }
-  async function patchProps(fileId, props){
-    await api(DRIVE + '/' + fileId, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ appProperties: props }) });
-  }
+  async function updateJson(fileId, obj){ await api('https://www.googleapis.com/upload/drive/v3/files/' + fileId + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) }); }
+  async function patchProps(fileId, props){ await api(DRIVE + '/' + fileId, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ appProperties: props }) }); }
   async function readJson(fileId){ return (await api(DRIVE + '/' + fileId + '?alt=media')).json(); }
 
-  // ===================== QUESTIONS =====================
-  function parseQuestions(text){
-    const lines = String(text).replace(/\r/g, '').split('\n')
-      .map(l => l.replace(/\\/g, '').replace(/^[#\s*]+/, '').replace(/\*+/g, '').trim()).filter(Boolean);
-    const items = []; let sec = '', sub = '';
-    for(const l of lines){
-      if(/^(DAF Question Set|FreshLens)/i.test(l)) continue;
-      const m = l.match(/^(\d+)[.)]\s*(.*)$/);
-      const body = m ? m[2].trim() : l;
-      if(!body) continue;
-      const isQ = /[?.!'"’”]$/.test(body) || body.length > 110;
-      if(!isQ){
-        if(m){ sec = body; sub = ''; } else { sub = body; if(!sec) sec = body; }
-        continue;
-      }
-      if(!sec) continue;
-      items.push({ id: hash(body), sec: sec, sub: sub, q: body });
-    }
-    const seen = new Set();
-    return items.filter(x => seen.has(x.id) ? false : (seen.add(x.id), true));
-  }
-  function sections(){ const a = []; state.qs.forEach(x => { if(a.indexOf(x.sec) < 0) a.push(x.sec); }); return a; }
-  const practicedIds = () => new Set(state.takes.filter(t => t.kind === 'main').map(t => t.qid));
-  const filtered = () => state.qs.filter(x => state.section === 'all' || x.sec === state.section);
-
-  function renderQuestionUI(){
-    const has = state.qs.length > 0;
-    show('noQ', !has);
-    const secSel = $('secSel'), qSel = $('qSel');
-    const secs = sections();
-    secSel.innerHTML = '<option value="all">All sections (' + state.qs.length + ')</option>' +
-      secs.map(s => '<option value="' + esc(s) + '"' + (s === state.section ? ' selected' : '') + '>' + esc(s) + ' (' + state.qs.filter(x => x.sec === s).length + ')</option>').join('');
-    if(state.section !== 'all' && secs.indexOf(state.section) < 0) state.section = 'all';
-    secSel.value = state.section;
-    const done = practicedIds();
-    qSel.innerHTML = filtered().map(x => '<option value="' + x.id + '">' + (done.has(x.id) ? '✓ ' : '') + esc(x.q.length > 80 ? x.q.slice(0, 80) + '…' : x.q) + '</option>').join('');
-    if(state.cur && filtered().some(x => x.id === state.cur.id)) qSel.value = state.cur.id;
-    renderCur();
-  }
-  function renderCur(){
-    const c = state.cur;
-    if(!c){ $('qText').textContent = state.qs.length ? 'Pick or randomise a question.' : 'Type your own question below, or import your DAF questions in Settings.'; $('qMeta').innerHTML = ''; return; }
-    const n = state.takes.filter(t => t.qid === c.id).length;
-    $('qText').textContent = c.q;
-    $('qMeta').innerHTML = (c.kind === 'fu' ? '<span class="tag">Board follow-up</span>' : '') + esc([c.sec, c.sub].filter(Boolean).join(' › ')) + (n ? ' · attempts so far: ' + n : '');
-  }
-  function setCur(item, kind, parent){
-    state.cur = { id: item.id, q: item.q, sec: item.sec || '', sub: item.sub || '', kind: kind || 'main', parent: parent || '' };
-    renderQuestionUI();
-  }
-  function randomQ(){
-    const f = filtered(); if(!f.length) return null;
-    const p = practicedIds(); const fresh = f.filter(x => !p.has(x.id));
-    const pool = fresh.length ? fresh : f; return pool[Math.floor(Math.random() * pool.length)];
-  }
-  function nextQ(){
-    const f = filtered(); if(!f.length) return null;
-    const i = f.findIndex(x => state.cur && x.id === state.cur.id);
-    return f[(i + 1) % f.length];
-  }
-
-  async function importQuestions(text){
-    const items = parseQuestions(text);
-    if(items.length < 3){ setStatus('Could not find questions in that text. Paste the full DAF question set.', 'err', 'qStatus'); return; }
-    setStatus('Saving ' + items.length + ' questions…', '', 'qStatus');
-    await saveQuestionItems(items, true);
-  }
-  async function saveQuestionItems(items, verbose){
-    const payload = { v: 1, items: items };
-    try{
-      if(state.qFileId){ await updateJson(state.qFileId, payload); }
-      else{
-        const parent = await getFolder();
-        const r = await uploadResumable(new Blob([JSON.stringify(payload)], { type: 'application/json' }), { name: 'questions.json', parents: [parent], appProperties: { kind: 'questions' } });
-        state.qFileId = r.id;
-      }
-      state.qs = items; store.set('ip_q', JSON.stringify(payload));
-      state.section = 'all'; if(!state.cur) state.cur = null;
-      renderQuestionUI(); renderAll();
-      if(verbose) setStatus('Imported ' + items.length + ' questions in ' + sections().length + ' sections.', 'ok', 'qStatus');
-    }catch(e){ if(verbose) setStatus('Could not save: ' + e.message, 'err', 'qStatus'); }
-  }
-
-  // ===================== LOAD / REFRESH =====================
+  // ===================== LOAD =====================
   const overall = s => (s && s.length === 3 && s.every(v => v > 0)) ? (s[0] + s[1] + s[2]) / 3 : null;
   async function refresh(){
     try{
       const files = await listAll();
       state.takes = files.filter(f => /^(video|audio)\//.test(f.mimeType)).map(f => {
         const a = f.appProperties || {};
-        const sc = a.s ? a.s.split(',').map(Number) : null;
-        return { id: f.id, mime: f.mimeType, created: new Date(f.createdTime), stamp: a.take || '', q: a.q || f.name, qid: a.qid || hash(a.q || f.name), kind: a.kind === 'fu' ? 'fu' : 'main', dur: +a.dur || 0, wpm: +a.wpm || 0, fl: +a.fl || 0, words: +a.w || 0, scores: sc, size: +f.size || 0 };
+        return { id: f.id, mime: f.mimeType, created: new Date(f.createdTime), stamp: a.take || '', label: a.q || '', dur: +a.dur || 0, wpm: +a.wpm || 0, fl: +a.fl || 0, words: +a.w || 0, scores: a.s ? a.s.split(',').map(Number) : null, size: +f.size || 0 };
       });
       state.metaIds = {};
-      files.forEach(f => { const a = f.appProperties || {}; if(a.kind === 'meta' && a.take) state.metaIds[a.take] = f.id; if(a.kind === 'questions') state.qFileId = f.id; });
-      if(state.qFileId){
-        try{ const j = await readJson(state.qFileId); if(j && j.items){ state.qs = j.items; store.set('ip_q', JSON.stringify(j)); } }catch(e){}
-      }else if(!state.qs.length){ state.qs = defaultQs(); }
-      renderAll(); renderQuestionUI();
-    }catch(e){
-      $('list').innerHTML = '<small style="color:var(--bad)">Could not load: ' + esc(e.message) + '</small>';
-    }
+      files.forEach(f => { const a = f.appProperties || {}; if(a.kind === 'meta' && a.take) state.metaIds[a.take] = f.id; });
+      renderAll();
+    }catch(e){ $('list').innerHTML = '<small style="color:var(--bad)">Could not load: ' + esc(e.message) + '</small>'; }
   }
-  function renderAll(){ renderChips(); renderTakes(); renderProgress(); renderCur(); }
+  function renderAll(){ renderChips(); renderTakes(); renderProgress(); }
 
-  // ===================== STATS / STREAK =====================
+  // ===================== STATS =====================
   function dayMap(){
     const m = {};
     state.takes.forEach(t => {
-      const k = dayKey(t.created); const o = m[k] || (m[k] = { n: 0, ss: 0, sn: 0, fl: 0, w: 0, wpmS: 0, wpmN: 0 });
+      const k = dayKey(t.created), o = m[k] || (m[k] = { n: 0, ss: 0, sn: 0, fl: 0, w: 0, wS: 0, wN: 0 });
       o.n++; const ov = overall(t.scores); if(ov){ o.ss += ov; o.sn++; }
-      o.fl += t.fl; o.w += t.words; if(t.wpm){ o.wpmS += t.wpm; o.wpmN++; }
+      o.fl += t.fl; o.w += t.words; if(t.wpm){ o.wS += t.wpm; o.wN++; }
     });
     return m;
   }
@@ -515,22 +362,11 @@ th{color:var(--mute);font-weight:500}
     [...days].sort().forEach(k => { const dt = new Date(k + 'T00:00:00'); run = (prev && Math.round((dt - prev) / 86400000) === 1) ? run + 1 : 1; best = Math.max(best, run); prev = dt; });
     return { cur: cur, best: best };
   }
-  function plan(){
-    const today = new Date(); today.setHours(0,0,0,0);
-    const daysToInterview = Math.max(0, Math.ceil((INTERVIEW - today) / 86400000));
-    const practiceDays = Math.max(0, Math.round((PRACTICE_END - today) / 86400000) + 1);
-    const covered = state.qs.filter(x => practicedIds().has(x.id)).length;
-    const remaining = Math.max(0, state.qs.length - covered);
-    const perDay = practiceDays ? Math.ceil(remaining / practiceDays) : remaining;
-    return { daysToInterview, practiceDays, covered, remaining, perDay };
-  }
+  const goal = () => +store.get('ip_goal') || 5;
+  const daysLeft = () => { const t = new Date(); t.setHours(0,0,0,0); return Math.max(0, Math.ceil((INTERVIEW - t) / 86400000)); };
   function renderChips(){
-    const m = dayMap(), st = streaks(m), p = plan(), goal = +store.get('ip_goal') || 6;
-    const today = (m[dayKey(new Date())] || { n: 0 }).n;
-    $('chips').innerHTML =
-      '<span class="chip">' + p.daysToInterview + ' days to interview</span>' +
-      '<span class="chip">Streak: ' + st.cur + ' day' + (st.cur === 1 ? '' : 's') + '</span>' +
-      '<span class="chip">Today: ' + today + ' / ' + goal + '</span>';
+    const m = dayMap(), st = streaks(m), today = (m[dayKey(new Date())] || { n: 0 }).n;
+    $('chips').innerHTML = '<span class="chip">' + daysLeft() + ' days to interview</span><span class="chip">Streak: ' + st.cur + ' day' + (st.cur === 1 ? '' : 's') + '</span><span class="chip">Today: ' + today + ' / ' + goal() + '</span>';
   }
   function lineChart(pts, min, max, fmtY){
     if(!pts.length) return '<small>Not enough data yet.</small>';
@@ -545,35 +381,35 @@ th{color:var(--mute);font-weight:500}
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img">' + g + '<path d="' + path + '" fill="none" stroke="#6f8cff" stroke-width="2"/>' + dots + labs + '</svg>';
   }
   function renderProgress(){
-    const m = dayMap(), st = streaks(m), p = plan(), goal = +store.get('ip_goal') || 6;
+    const m = dayMap(), st = streaks(m), today = (m[dayKey(new Date())] || { n: 0 }).n;
     const rated = state.takes.map(t => overall(t.scores)).filter(Boolean);
     const avg = rated.length ? (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1) : '—';
-    const today = (m[dayKey(new Date())] || { n: 0 }).n;
+    const mins = Math.round(state.takes.reduce((a, t) => a + t.dur, 0) / 60);
     $('pStats').innerHTML =
       '<div><b>' + st.cur + '</b>day streak (best ' + st.best + ')</div>' +
-      '<div><b>' + today + ' / ' + goal + '</b>answers today</div>' +
+      '<div><b>' + today + ' / ' + goal() + '</b>recordings today</div>' +
       '<div><b>' + state.takes.length + '</b>takes in total</div>' +
+      '<div><b>' + mins + '</b>minutes recorded</div>' +
       '<div><b>' + avg + '</b>average score (of 5)</div>' +
-      '<div><b>' + p.covered + ' / ' + state.qs.length + '</b>questions covered</div>' +
-      '<div><b>' + p.daysToInterview + '</b>days to interview</div>';
-    $('pPlan').textContent = state.qs.length ? ('To cover every question once by 10 January, answer about ' + p.perDay + ' new question' + (p.perDay === 1 ? '' : 's') + ' a day (' + p.remaining + ' left, ' + p.practiceDays + ' practice days).') : '';
+      '<div><b>' + daysLeft() + '</b>days to interview</div>';
     const keys = Object.keys(m).sort().slice(-21);
     const lab = k => { const d = new Date(k + 'T00:00:00'); return d.getDate() + '/' + (d.getMonth() + 1); };
     $('chartScore').innerHTML = lineChart(keys.filter(k => m[k].sn).map(k => ({ x: lab(k), y: m[k].ss / m[k].sn })), 1, 5);
-    const fk = keys.filter(k => m[k].w >= 30);
-    $('chartFill').innerHTML = lineChart(fk.map(k => ({ x: lab(k), y: m[k].fl / m[k].w * 100 })), 0, Math.max(5, Math.ceil(Math.max.apply(null, fk.map(k => m[k].fl / m[k].w * 100).concat([0])))), v => Math.round(v));
-    const pk = keys.filter(k => m[k].wpmN);
-    $('chartPace').innerHTML = lineChart(pk.map(k => ({ x: lab(k), y: m[k].wpmS / m[k].wpmN })), 60, 220, v => Math.round(v));
+    const fk = keys.filter(k => m[k].w >= 30), fv = fk.map(k => m[k].fl / m[k].w * 100);
+    $('chartFill').innerHTML = lineChart(fk.map((k, i) => ({ x: lab(k), y: fv[i] })), 0, Math.max(5, Math.ceil(Math.max.apply(null, fv.concat([0])))), v => Math.round(v));
+    const pk = keys.filter(k => m[k].wN);
+    $('chartPace').innerHTML = lineChart(pk.map(k => ({ x: lab(k), y: m[k].wS / m[k].wN })), 60, 220, v => Math.round(v));
   }
 
   // ===================== SPEECH + LIVE METRICS =====================
   const FILLER_RE = /\b(um+|uh+|er+|erm|ah+|you know|basically|actually|i mean|sort of|kind of)\b/gi;
-  function countWords(t){ return (String(t).match(/\S+/g) || []).length; }
-  function countFillers(t){ return (String(t).match(FILLER_RE) || []).length; }
-  function startSR(){
-    finalText = ''; interimText = '';
-    const lang = $('lang').value;
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const countWords = t => (String(t).match(/\S+/g) || []).length;
+  const countFillers = t => (String(t).match(FILLER_RE) || []).length;
+  function parts(t){ const i = String(t).indexOf('[Answer]'); return i < 0 ? { q: '', a: String(t).trim(), has: false } : { q: t.slice(0, i).trim(), a: t.slice(i + 8).trim(), has: true }; }
+
+  function startSR(reset){
+    if(reset){ finalText = ''; interimText = ''; }
+    const lang = $('lang').value, SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(lang === 'off') return;
     if(!SR){ $('liveText').textContent = 'This browser has no speech-to-text. Use Chrome for transcripts, pace and filler counts.'; return; }
     sr = new SR(); sr.lang = lang; sr.continuous = true; sr.interimResults = true;
@@ -591,15 +427,15 @@ th{color:var(--mute);font-weight:500}
     srWant = true; try{ sr.start(); }catch(e){}
   }
   function stopSR(){ srWant = false; if(sr){ try{ sr.stop(); }catch(e){} } }
+  function answerText(){ const t = finalText + interimText; return markIdx == null ? t : t.slice(markIdx); }
   function updateLive(){
-    const text = finalText + interimText;
-    const w = countWords(text), f = countFillers(text);
-    $('wordChip').textContent = 'Words: ' + w;
+    const all = finalText + interimText, f = countFillers(answerText());
+    $('wordChip').textContent = 'Words: ' + countWords(markIdx == null ? all : answerText());
     $('fillChip').textContent = 'Fillers: ' + f;
     $('fillChip').style.borderColor = f > 4 ? 'var(--warn)' : 'var(--line)';
   }
   function updatePace(el){
-    const text = finalText + interimText, w = countWords(text);
+    const w = countWords(finalText + interimText);
     samples.push([el, w]);
     let ref = samples[0];
     for(let i = samples.length - 1; i >= 0; i--){ if(el - samples[i][0] >= 20){ ref = samples[i]; break; } }
@@ -607,34 +443,28 @@ th{color:var(--mute);font-weight:500}
     if(span < 6 || w < 8){ $('paceChip').textContent = 'Pace: —'; return; }
     const wpm = Math.round((w - ref[1]) / span * 60);
     $('paceChip').textContent = 'Pace: ' + wpm + ' wpm';
-    const pct = Math.min(100, Math.max(0, (wpm - 60) / 160 * 100));
-    $('paceMark').style.left = 'calc(' + pct + '% - 2px)';
+    $('paceMark').style.left = 'calc(' + Math.min(100, Math.max(0, (wpm - 60) / 160 * 100)) + '% - 2px)';
     $('paceHint').textContent = wpm < 110 ? 'A little slow. Add energy.' : wpm > 160 ? 'Too fast. Slow down and pause.' : 'Good pace.';
   }
 
   // ===================== RECORDING =====================
+  const elapsed = () => (accum + (recState === 'rec' ? Date.now() - segStart : 0)) / 1000;
   function pickMime(isVideo){
     const opts = isVideo ? ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'] : ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
     for(const m of opts){ if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; }
     return '';
   }
-  function beep(freq, ms){
-    try{
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.frequency.value = freq; g.gain.value = 0.06; o.connect(g); g.connect(audioCtx.destination);
-      o.start(); o.stop(audioCtx.currentTime + ms / 1000);
-    }catch(e){}
-  }
-  function signal(kind){
-    const mode = $('alert').value;
-    if(mode === 'vib' && navigator.vibrate) navigator.vibrate(kind === 'end' ? [200, 100, 200] : 200);
-    if(mode === 'beep') beep(kind === 'end' ? 660 : 880, kind === 'end' ? 300 : 150);
-  }
   function stopTracks(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
+  function setCtl(){
+    const r = recState === 'rec' || recState === 'paused';
+    show('startBtn', !r); show('pauseBtn', r); show('stopBtn', r); show('markBtn', r);
+    $('pauseBtn').textContent = recState === 'paused' ? 'Resume' : 'Pause';
+    $('markBtn').disabled = markIdx != null;
+    $('markBtn').textContent = markIdx != null ? 'Answer from ' + fmt(markT) : 'Answer starts';
+    ['mode','quality','facing','lang'].forEach(i => $(i).disabled = r);
+  }
 
   async function startRec(){
-    if(!state.cur){ setStatus('Pick or type a question first.', 'err'); return; }
     clearReview(); setStatus('');
     const isVideo = $('mode').value === 'video', h = parseInt($('quality').value, 10);
     try{
@@ -647,35 +477,52 @@ th{color:var(--mute);font-weight:500}
     try{
       recorder = new MediaRecorder(stream, Object.assign(mime ? { mimeType: mime } : {}, isVideo ? { videoBitsPerSecond: bitrate, audioBitsPerSecond: 96000 } : { audioBitsPerSecond: bitrate }));
     }catch(e){ setStatus('This browser cannot record in the chosen mode.', 'err'); stopTracks(); return; }
-    chunks = [];
+    chunks = []; markIdx = null; markT = 0; samples = []; lastSec = -1;
     recorder.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
     recorder.onstop = onStopped;
     recorder.start(1000);
-    samples = []; alerted = {};
-    startSR();
+    accum = 0; segStart = Date.now(); recState = 'rec';
+    startSR(true);
     if(isVideo){ const v = $('live'); v.srcObject = stream; v.classList.remove('hidden'); v.play().catch(() => {}); }
-    startTs = Date.now();
-    show('livePanel', true); updateLive(); $('paceChip').textContent = 'Pace: —'; $('paceMark').style.left = '0';
-    tick = setInterval(onTick, 250); onTick();
-    $('startBtn').disabled = true; $('stopBtn').disabled = false;
-    ['mode','quality','facing','lang','limit'].forEach(i => $(i).disabled = true);
+    show('livePanel', true); updateLive(); $('paceChip').textContent = 'Pace: —'; $('paceMark').style.left = '0'; $('clock').className = 'big';
+    tick = setInterval(onTick, 250); onTick(); setCtl();
   }
   function onTick(){
-    const el = (Date.now() - startTs) / 1000, limit = parseInt($('limit').value, 10);
-    const c = $('clock'), ct = $('clockText');
-    if(limit){
-      const rem = limit - el;
-      if(rem >= 0){ ct.textContent = fmt(Math.ceil(rem)); c.className = 'big' + (rem <= 15 ? ' warn' : ''); }
-      else{ ct.textContent = '+' + fmt(-rem); c.className = 'big over'; }
-      if(rem <= 10 && !alerted.t10){ alerted.t10 = 1; if(rem > 0) signal('warn'); }
-      if(rem <= 0 && !alerted.t0){ alerted.t0 = 1; signal('end'); if($('auto').value === '1') stopRec(); }
-    }else{ ct.textContent = fmt(el); c.className = 'big'; }
-    if(Math.floor(el) !== alerted.s){ alerted.s = Math.floor(el); updatePace(el); }
+    const el = elapsed();
+    $('clockText').textContent = fmt(el) + (recState === 'paused' ? '  paused' : '');
+    $('clock').className = 'big' + (recState === 'paused' ? ' paused' : '');
+    if(recState === 'rec' && Math.floor(el) !== lastSec){ lastSec = Math.floor(el); updatePace(el); }
   }
-  function stopRec(){ stopSR(); if(recorder && recorder.state !== 'inactive') recorder.stop(); }
+  function togglePause(){
+    if(!recorder) return;
+    if(recState === 'rec'){
+      try{ recorder.pause(); }catch(e){ setStatus('This browser cannot pause recording.', 'err'); return; }
+      accum += Date.now() - segStart; recState = 'paused'; stopSR();
+    }else if(recState === 'paused'){
+      try{ recorder.resume(); }catch(e){}
+      segStart = Date.now(); recState = 'rec'; startSR(false);
+    }
+    onTick(); setCtl();
+  }
+  function markAnswer(){
+    if(markIdx != null || recState === 'idle') return;
+    markIdx = finalText.length; markT = Math.round(elapsed());
+    updateLive(); setCtl();
+  }
+  function stopRec(){
+    if(recState === 'idle') return;
+    if(recState === 'rec') accum += Date.now() - segStart;
+    recDur = Math.round(accum / 1000); recState = 'idle'; stopSR();
+    clearInterval(tick);
+    if(recorder && recorder.state !== 'inactive') recorder.stop();
+  }
+  function buildTranscript(){
+    const t = finalText;
+    if(markIdx == null) return t.trim();
+    return t.slice(0, markIdx).trim() + '\n\n[Answer]\n' + t.slice(markIdx).trim();
+  }
   function onStopped(){
-    clearInterval(tick); show('livePanel', false);
-    recDur = Math.round((Date.now() - startTs) / 1000);
+    show('livePanel', false);
     curStamp = new Date().toISOString().slice(0, 19).replace('T', ' ').replace(/:/g, '-'); savedStamp = '';
     stopTracks();
     const isVideo = $('mode').value === 'video';
@@ -687,123 +534,84 @@ th{color:var(--mute);font-weight:500}
     show('reviewVideo', isVideo); show('reviewAudio', !isVideo); rv.src = reviewUrl;
     show('review', true);
     newRating = [0,0,0]; rateWidget($('rateNew'), newRating, v => { newRating = v; });
-    setTimeout(() => { $('transcript').value = finalText.trim(); updateStats(); }, 900);
-    $('startBtn').disabled = false; $('stopBtn').disabled = true;
-    ['mode','quality','facing','lang','limit'].forEach(i => $(i).disabled = false);
-    $('uploadBtn').disabled = false; $('fuBtn').disabled = false;
+    setTimeout(() => { $('transcript').value = buildTranscript(); updateStats(); }, 900);
+    $('uploadBtn').disabled = false; setCtl();
     setStatus('Recorded ' + fmt(recDur) + ' (' + (blob.size / 1048576).toFixed(1) + ' MB). Watch it, rate it, then save.');
   }
   function clearReview(){
     if(reviewUrl){ URL.revokeObjectURL(reviewUrl); reviewUrl = null; }
     blob = null; chunks = []; savedStamp = '';
     $('reviewVideo').removeAttribute('src'); $('reviewAudio').removeAttribute('src');
-    $('note').value = ''; $('transcript').value = ''; $('stats').textContent = '';
+    $('note').value = ''; $('transcript').value = ''; $('stats').textContent = ''; setStatus('', '', 'rAiMsg');
     show('review', false); show('bar', false); $('barFill').style.width = '0';
   }
   function curStats(){
-    const t = $('transcript').value.trim(), words = countWords(t), fl = countFillers(t);
-    return { words, fl, wpm: recDur ? Math.round(words / (recDur / 60)) : 0 };
+    const p = parts($('transcript').value), words = countWords(p.a), fl = countFillers(p.a);
+    const ansDur = recDur - (p.has ? markT : 0);
+    return { words: words, fl: fl, wpm: ansDur > 3 ? Math.round(words / (ansDur / 60)) : 0, ansDur: ansDur, hasQ: p.has };
   }
   function updateStats(){
-    const t = $('transcript').value.trim(); if(!t){ $('stats').textContent = ''; return; }
+    if(!$('transcript').value.trim()){ $('stats').textContent = ''; return; }
     const s = curStats();
-    $('stats').textContent = s.words + ' words · about ' + s.wpm + ' words per minute · ' + s.fl + ' filler words (' + (s.words ? (s.fl / s.words * 100).toFixed(1) : 0) + ' per 100 words)';
+    $('stats').textContent = (s.hasQ ? 'Answer only: ' : '') + s.words + ' words · about ' + s.wpm + ' words per minute · ' + s.fl + ' filler words (' + (s.words ? (s.fl / s.words * 100).toFixed(1) : 0) + ' per 100 words)';
   }
 
   // ===================== SAVE =====================
   async function saveTake(){
-    if(!blob) return false;
-    if(savedStamp) return true;
-    $('uploadBtn').disabled = true; $('fuBtn').disabled = true; $('discardBtn').disabled = true;
+    if(!blob || savedStamp) return;
+    $('uploadBtn').disabled = true; $('discardBtn').disabled = true;
     show('bar', true); setStatus('Uploading…');
     try{
-      const parent = await getFolder(), c = state.cur;
-      const isVideo = blobMime.startsWith('video');
+      const parent = await getFolder(), isVideo = blobMime.startsWith('video');
       const ext = blobMime.includes('mp4') ? (isVideo ? 'mp4' : 'm4a') : blobMime.includes('ogg') ? 'ogg' : 'webm';
-      const s = curStats(), kind = c.kind === 'fu' ? 'fu' : 'main';
-      const props = { take: curStamp, kind: kind, q: c.q.slice(0, 100), qid: c.id, dur: String(recDur), wpm: String(s.wpm), fl: String(s.fl), w: String(s.words) };
+      const s = curStats(), label = $('label').value.trim();
+      const props = { take: curStamp, kind: 'main', q: label.slice(0, 90), dur: String(recDur), wpm: String(s.wpm), fl: String(s.fl), w: String(s.words) };
       if(newRating.every(v => v > 0)) props.s = newRating.join(',');
-      if(c.parent) props.parent = c.parent;
       await uploadResumable(blob, { name: curStamp + (isVideo ? ' video' : ' audio') + '.' + ext, parents: [parent], appProperties: props }, p => { $('barFill').style.width = Math.round(p * 100) + '%'; });
-      const meta = { v: 1, stamp: curStamp, question: c.q, qid: c.id, kind: kind, parent: c.parent || '', transcript: $('transcript').value.trim(), note: $('note').value.trim(), notes: [], feedback: '', rec: { dur: recDur, words: s.words, wpm: s.wpm, fillers: s.fl } };
+      const meta = { v: 2, stamp: curStamp, label: label, transcript: $('transcript').value.trim(), note: $('note').value.trim(), notes: markIdx != null || /\[Answer\]/.test($('transcript').value) ? [{ t: markT, x: 'Answer starts' }] : [], rec: { dur: recDur, words: s.words, wpm: s.wpm, fillers: s.fl } };
       const mr = await uploadResumable(new Blob([JSON.stringify(meta)], { type: 'application/json' }), { name: curStamp + ' details.json', parents: [parent], appProperties: { take: curStamp, kind: 'meta' } });
-      state.metaIds[curStamp] = mr.id;
-      savedStamp = curStamp;
-      setStatus('Saved to Drive.', 'ok');
-      refresh();
-      return true;
+      state.metaIds[curStamp] = mr.id; savedStamp = curStamp;
+      setStatus('Saved to Drive.', 'ok'); refresh();
     }catch(e){
-      setStatus('Upload failed: ' + e.message + '. Your recording is still here; try again.', 'err');
-      $('uploadBtn').disabled = false; $('fuBtn').disabled = false;
-      return false;
+      setStatus('Upload failed: ' + e.message + '. Your recording is still here; try again.', 'err'); $('uploadBtn').disabled = false;
     }finally{ $('discardBtn').disabled = false; }
   }
 
-  // ===================== AI =====================
-  async function gemini(prompt){
-    const key = gkey(); if(!key) throw new Error('NOKEY');
-    const models = [store.get('ip_gmodel') || 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'].filter((v, i, a) => a.indexOf(v) === i);
-    let lastErr = new Error('No reply');
-    for(const m of models){
-      let r;
-      try{
-        r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
-      }catch(e){ throw new Error('Network error calling Gemini'); }
-      if(r.ok){
-        const j = await r.json();
-        const t = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('');
-        if(t.trim()) return t.trim(); lastErr = new Error('Empty reply'); continue;
-      }
-      let msg = String(r.status); try{ const j = await r.json(); msg = (j.error && j.error.message) || msg; }catch(e){}
-      lastErr = new Error(msg); if(r.status !== 404 && r.status !== 400) break;
-    }
-    throw lastErr;
+  // ===================== AI HAND-OFF =====================
+  function buildPrompt(text, dur){
+    const p = parts(text), s = (function(){ const w = countWords(p.a), d = dur - (p.has ? markT : 0); return { w: w, f: countFillers(p.a), wpm: d > 3 ? Math.round(w / (d / 60)) : 0 }; })();
+    return 'Act as a strict but fair UPSC Personality Test (interview) coach. Below is a transcript of me speaking a board question and then answering it. The transcript is auto-generated, so ignore small recognition errors.' +
+      (p.has ? ' The text after [Answer] is my answer.' : ' If the question and answer are mixed, work out where my answer begins.') + '\n\n' +
+      'Stats for my answer: ' + s.w + ' words, about ' + s.wpm + ' words per minute, ' + s.f + ' filler words, total recording ' + fmt(dur) + '.\n\n' +
+      'Give concise feedback in plain text:\n1. Content and structure: strengths and gaps.\n2. Two follow-up questions a board member would likely ask.\n3. Language: grammar and wording corrections with better phrasings.\n4. Delivery: pace, fillers, confidence.\n5. A tighter model answer I can deliver in about 90 seconds.\n\n' +
+      'Transcript:\n' + text;
   }
-  function feedbackPrompt(question, text, dur, limit){
-    const w = countWords(text), fl = countFillers(text), wpm = dur ? Math.round(w / (dur / 60)) : 0;
-    return 'Act as a strict but fair UPSC Personality Test (interview) coach. Below is my spoken answer, auto-transcribed, so ignore small speech-recognition errors.\n\n' +
-      'Question: ' + (question || '(not recorded)') + '\n' +
-      'Length: ' + (dur ? fmt(dur) : 'unknown') + (limit ? ' against a limit of ' + fmt(limit) : '') + ', ' + w + ' words, about ' + wpm + ' words per minute, ' + fl + ' filler words.\n\n' +
-      'Give concise feedback in plain text without markdown headings:\n' +
-      '1. Content and structure: what was strong, what was missing.\n' +
-      '2. Two follow-up questions a board member would likely ask.\n' +
-      '3. Language: grammar and wording corrections with better phrasings.\n' +
-      '4. Delivery: pace, fillers, and whether it fit the time.\n' +
-      '5. A tighter model answer I can deliver in about 90 seconds.\n\n' +
-      'My answer:\n' + text;
-  }
-  async function runFeedback(question, text, dur, outEl, msgEl, boxId){
-    if(boxId) show(boxId, true);
-    const prompt = feedbackPrompt(question, text, dur, parseInt($('limit').value, 10) || 0);
-    outEl.classList.remove('hidden'); outEl.textContent = '';
-    if(gkey()){
-      msgEl.textContent = 'Asking Gemini…'; msgEl.className = 'status';
-      try{
-        const t = clean(await gemini(prompt));
-        outEl.textContent = t; msgEl.textContent = ''; return t;
-      }catch(e){ msgEl.textContent = 'Gemini error: ' + e.message + '. Showing a prompt you can paste into Claude instead.'; msgEl.className = 'status err'; }
+  async function shareFile(b, name, msgId){
+    if(!b){ setStatus('Recording is not ready yet.', 'err', msgId); return; }
+    const type = (b.type || 'video/webm').split(';')[0];
+    const file = new File([b], name, { type: type });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      try{ await navigator.share({ files: [file] }); return; }catch(e){ if(e.name === 'AbortError') return; }
     }
-    outEl.textContent = prompt;
-    let copied = false; try{ await navigator.clipboard.writeText(prompt); copied = true; }catch(e){}
-    msgEl.innerHTML = (copied ? 'Prompt copied. ' : 'Copy the prompt below. ') + '<a href="https://claude.ai/new" target="_blank" rel="noopener" style="color:var(--accent)">Open Claude</a> and paste it.';
-    msgEl.className = 'status';
-    return '';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setStatus('Downloaded to your phone. Upload it to the AI app, then delete it to free space.', '', msgId);
   }
-  async function makeFollowUp(question, text){
-    if(gkey() && text){
-      try{
-        const t = await gemini('You are a UPSC Personality Test board member. The candidate was asked: "' + question + '"\nCandidate\'s answer (auto-transcribed): "' + text + '"\n\nAsk ONE sharp follow-up question that probes the weakest or most interesting part of the answer. Maximum 25 words. Output only the question.');
-        const line = clean(t).split('\n').filter(Boolean)[0].replace(/^["'\s]+|["'\s]+$/g, '');
-        if(line) return line;
-      }catch(e){}
-    }
-    return FALLBACK_FU[Math.floor(Math.random() * FALLBACK_FU.length)];
+  async function aiAction(kind, p){
+    const msg = p + 'AiMsg';
+    const ctx = p === 'r' ? { text: $('transcript').value.trim(), dur: recDur, blob: blob, name: curStamp + (blobMime.startsWith('video') ? ' video.webm' : ' audio.webm') }
+                          : { text: state.detailMeta ? state.detailMeta.transcript : '', dur: state.detail ? state.detail.dur : 0, blob: state.detailBlob, name: 'take-' + (state.detail ? state.detail.stamp : '') + (state.detail && state.detail.mime.startsWith('video') ? '.webm' : '.webm') };
+    if(kind === 'copy'){
+      if(!ctx.text){ setStatus('No transcript yet. Record with speech-to-text on, or type your answer first.', 'err', msg); return; }
+      const prompt = buildPrompt(ctx.text, ctx.dur);
+      try{ await navigator.clipboard.writeText(prompt); setStatus('Prompt copied. Open an AI app below and paste it.', 'ok', msg); }
+      catch(e){ setStatus('Could not copy automatically. Select the transcript and copy it manually.', 'err', msg); }
+    }else shareFile(ctx.blob, ctx.name, msg);
   }
 
   // ===================== RATINGS =====================
   function rateWidget(root, vals, onChange){
-    const rows = [['c','Content'],['f','Fluency'],['x','Confidence']];
-    root.innerHTML = rows.map((r, i) => '<div class="rrow"><span>' + r[1] + '</span><span class="rbtns" data-i="' + i + '">' + [1,2,3,4,5].map(v => '<button type="button" data-v="' + v + '" class="' + (vals && vals[i] === v ? 'on' : '') + '">' + v + '</button>').join('') + '</span></div>').join('');
+    const rows = ['Content', 'Fluency', 'Confidence'];
+    root.innerHTML = rows.map((r, i) => '<div class="rrow"><span>' + r + '</span><span class="rbtns" data-i="' + i + '">' + [1,2,3,4,5].map(v => '<button type="button" data-v="' + v + '" class="' + (vals && vals[i] === v ? 'on' : '') + '">' + v + '</button>').join('') + '</span></div>').join('');
     root.onclick = e => {
       const b = e.target.closest('button'); if(!b) return;
       [...b.parentNode.children].forEach(c => c.classList.remove('on')); b.classList.add('on');
@@ -815,66 +623,51 @@ th{color:var(--mute);font-weight:500}
   // ===================== TAKES TAB =====================
   function renderTakes(){
     const list = $('list');
-    if(!state.takes.length){ list.innerHTML = '<small>Nothing yet. Record your first answer.</small>'; return; }
-    const groups = {};
-    state.takes.forEach(t => { (groups[t.qid] = groups[t.qid] || []).push(t); });
-    const gl = Object.keys(groups).map(k => groups[k]);
-    gl.sort((a, b) => Math.max.apply(null, b.map(t => +t.created)) - Math.max.apply(null, a.map(t => +t.created)));
-    list.innerHTML = gl.map(g => {
-      const asc = g.slice().sort((a, b) => a.created - b.created);
-      const best = Math.max.apply(null, asc.map(t => overall(t.scores) || 0));
-      const head = asc[0];
-      const rows = asc.map((t, i) => {
-        const ov = overall(t.scores);
-        return '<tr><td>' + (i + 1) + (t.kind === 'fu' ? ' (follow-up)' : '') + '</td><td>' + esc(t.created.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })) + '</td><td>' + fmt(t.dur) + '</td><td>' + (ov ? ov.toFixed(1) : '—') + '</td><td>' + (t.wpm || '—') + '</td><td>' + (t.words ? t.fl : '—') + '</td><td><button data-play="' + t.id + '" class="primary" style="padding:3px 10px">Play</button></td></tr>';
-      }).join('');
-      return '<div class="grp"><div><strong>' + esc(head.q) + '</strong></div><div class="mute" style="font-size:13px">' + asc.length + ' attempt' + (asc.length === 1 ? '' : 's') + (best ? ' · best ' + best.toFixed(1) : '') + '</div>' +
-        '<table><tr><th>#</th><th>Date</th><th>Time</th><th>Score</th><th>wpm</th><th>Fillers</th><th></th></tr>' + rows + '</table></div>';
+    if(!state.takes.length){ list.innerHTML = '<small>Nothing yet. Record your first take.</small>'; return; }
+    list.innerHTML = state.takes.slice().sort((a, b) => b.created - a.created).map(t => {
+      const ov = overall(t.scores);
+      return '<div class="take"><div class="info"><strong>' + esc(t.label || 'Untitled take') + '</strong><span class="mute" style="font-size:13px">' +
+        esc(t.created.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + ' · ' + fmt(t.dur) +
+        (ov ? ' · score ' + ov.toFixed(1) : '') + (t.wpm ? ' · ' + t.wpm + ' wpm' : '') + (t.words ? ' · ' + t.fl + ' fillers' : '') + '</span></div>' +
+        '<button class="primary" data-play="' + t.id + '">Play</button></div>';
     }).join('');
   }
-
   const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
-  function dEl(){ const t = state.detail; return t && t.mime.startsWith('video') ? $('dVideo') : $('dAudio'); }
+  const dEl = () => (state.detail && state.detail.mime.startsWith('video')) ? $('dVideo') : $('dAudio');
   async function openTake(id){
     const t = state.takes.find(x => x.id === id); if(!t) return;
-    state.detail = t; state.detailMeta = null;
+    state.detail = t; state.detailMeta = null; state.detailBlob = null;
     show('detail', true); $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    $('dTitle').textContent = t.q;
+    $('dTitle').textContent = t.label || 'Untitled take';
     $('dMeta').textContent = t.created.toLocaleString() + ' · ' + fmt(t.dur) + (t.size ? ' · ' + (t.size / 1048576).toFixed(1) + ' MB' : '');
-    $('dTrans').textContent = 'Loading…'; $('dNotes').innerHTML = ''; show('dFbOut', false); setStatus('', '', 'dStatus');
+    $('dTrans').textContent = 'Loading…'; $('dNotes').innerHTML = ''; setStatus('', '', 'dAiMsg');
     const isVideo = t.mime.startsWith('video');
-    show('dVideo', isVideo); show('dAudio', !isVideo);
-    $('dVideo').pause(); $('dAudio').pause();
+    show('dVideo', isVideo); show('dAudio', !isVideo); $('dVideo').pause(); $('dAudio').pause();
     rateWidget($('dRate'), t.scores || [0,0,0], async v => {
       t.scores = v;
-      if(v.every(x => x > 0)){ try{ await patchProps(t.id, { s: v.join(',') }); renderAll(); }catch(e){ setStatus('Could not save rating: ' + e.message, 'err', 'dStatus'); } }
+      if(v.every(x => x > 0)){ try{ await patchProps(t.id, { s: v.join(',') }); renderAll(); }catch(e){ setStatus('Could not save rating: ' + e.message, 'err', 'dAiMsg'); } }
     });
     $('speeds').innerHTML = SPEEDS.map(s => '<button data-speed="' + s + '" class="' + (s === 1 ? 'on' : '') + '">' + s + 'x</button>').join('');
-    try{
-      const r = await api(DRIVE + '/' + t.id + '?alt=media'); const b = await r.blob();
-      if(playUrl) URL.revokeObjectURL(playUrl); playUrl = URL.createObjectURL(b);
+    api(DRIVE + '/' + t.id + '?alt=media').then(r => r.blob()).then(b => {
+      state.detailBlob = b; if(playUrl) URL.revokeObjectURL(playUrl); playUrl = URL.createObjectURL(b);
       const el = dEl(); el.src = playUrl; el.playbackRate = 1; el.play().catch(() => {});
-    }catch(e){ setStatus('Could not load the recording: ' + e.message, 'err', 'dStatus'); }
+    }).catch(e => setStatus('Could not load the recording: ' + e.message, 'err', 'dAiMsg'));
     const mid = state.metaIds[t.stamp];
     if(mid){
-      try{
-        const m = await readJson(mid); state.detailMeta = m;
-        $('dTrans').textContent = m.transcript || '(no transcript saved)';
-        renderNotes();
-        if(m.feedback){ $('dFbOut').textContent = m.feedback; show('dFbOut', true); }
-      }catch(e){ $('dTrans').textContent = '(could not load details)'; }
+      try{ const m = await readJson(mid); state.detailMeta = m; $('dTrans').textContent = m.transcript || '(no transcript saved)'; renderNotes(); }
+      catch(e){ $('dTrans').textContent = '(could not load details)'; }
     }else $('dTrans').textContent = '(no transcript saved)';
   }
   function renderNotes(){
     const m = state.detailMeta; if(!m){ $('dNotes').innerHTML = ''; return; }
     const ns = (m.notes || []).map((n, i) => ({ n: n, i: i })).sort((a, b) => a.n.t - b.n.t);
-    const first = m.note ? '<div class="nrow"><span class="mute">Note:</span><span>' + esc(m.note) + '</span></div>' : '';
-    $('dNotes').innerHTML = first + ns.map(o => '<div class="nrow"><button class="t" data-jump="' + o.n.t + '">' + fmt(o.n.t) + '</button><span style="flex:1">' + esc(o.n.x) + '</span><button class="t danger" data-delnote="' + o.i + '" aria-label="Delete note">x</button></div>').join('');
+    $('dNotes').innerHTML = (m.note ? '<div class="nrow"><span class="mute">Note:</span><span>' + esc(m.note) + '</span></div>' : '') +
+      ns.map(o => '<div class="nrow"><button class="t" data-jump="' + o.n.t + '">' + fmt(o.n.t) + '</button><span style="flex:1">' + esc(o.n.x) + '</span><button class="t danger" data-delnote="' + o.i + '" aria-label="Delete note">x</button></div>').join('');
   }
   async function saveMeta(){
     const t = state.detail, m = state.detailMeta, mid = t && state.metaIds[t.stamp];
     if(!m || !mid) return;
-    try{ await updateJson(mid, m); }catch(e){ setStatus('Could not save: ' + e.message, 'err', 'dStatus'); }
+    try{ await updateJson(mid, m); }catch(e){ setStatus('Could not save: ' + e.message, 'err', 'dAiMsg'); }
   }
 
   // ===================== EVENTS =====================
@@ -882,59 +675,28 @@ th{color:var(--mute);font-weight:500}
     if(!tokenClient && !initTokenClient()){ setStatus('Google sign-in is still loading. Try again in a moment.', 'err', 'signinStatus'); return; }
     tokenClient.requestAccessToken({ prompt: store.get('ip_signed') ? '' : 'consent' });
   };
-  $('signoutBtn').onclick = () => {
-    if(token && window.google) google.accounts.oauth2.revoke(token, () => {});
-    token = null; folderId = null; store.del('ip_signed'); route();
-  };
+  $('signoutBtn').onclick = () => { if(token && window.google) google.accounts.oauth2.revoke(token, () => {}); token = null; folderId = null; store.del('ip_signed'); route(); };
   $('tabs').onclick = e => {
     const b = e.target.closest('button'); if(!b) return;
-    ['practice','takes','progress','settings'].forEach(n => show('tab-' + n, n === b.dataset.tab));
+    ['record','takes','progress','settings'].forEach(n => show('tab-' + n, n === b.dataset.tab));
     [...$('tabs').children].forEach(c => c.classList.toggle('on', c === b));
     if(b.dataset.tab === 'progress') renderProgress();
   };
-  function goTab(n){ $('tabs').querySelector('[data-tab="' + n + '"]').click(); }
-  $('goImport').onclick = () => goTab('settings');
-
-  $('secSel').onchange = () => { state.section = $('secSel').value; renderQuestionUI(); };
-  $('qSel').onchange = () => { const q = state.qs.find(x => x.id === $('qSel').value); if(q) setCur(q); };
-  $('randBtn').onclick = () => { const q = randomQ(); if(q) setCur(q); };
-  $('nextBtn').onclick = () => { const q = nextQ(); if(q) setCur(q); };
-  $('retryBtn').onclick = () => { if(state.cur){ setCur(state.cur, state.cur.kind, state.cur.parent); window.scrollTo({ top: $('startBtn').offsetTop - 200, behavior: 'smooth' }); } };
-  $('customBtn').onclick = () => { const t = $('customQ').value.trim(); if(t){ setCur({ id: hash(t), q: t, sec: 'Custom', sub: '' }); $('customQ').value = ''; } };
-
   $('startBtn').onclick = startRec;
+  $('pauseBtn').onclick = togglePause;
+  $('markBtn').onclick = markAnswer;
   $('stopBtn').onclick = stopRec;
   $('discardBtn').onclick = () => { clearReview(); setStatus(''); };
   $('uploadBtn').onclick = saveTake;
   $('transcript').oninput = updateStats;
-  $('fbBtn').onclick = async () => {
-    const t = $('transcript').value.trim();
-    if(!t){ setStatus('No transcript yet. Record with speech-to-text on, or type your answer above.', 'err'); return; }
-    await runFeedback(state.cur ? state.cur.q : '', t, recDur, $('fbText'), $('fbMsg'), 'fbBox');
-    $('fbBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  };
-  $('fuBtn').onclick = async () => {
-    const t = $('transcript').value.trim(), parentQ = state.cur ? state.cur.q : '';
-    $('fuBtn').disabled = true;
-    const ok = await saveTake(); if(!ok){ return; }
-    setStatus('Board member is thinking…');
-    const fu = await makeFollowUp(parentQ, t);
-    $('limit').value = '90';
-    const parentStamp = curStamp;
-    clearReview();
-    setCur({ id: hash('fu:' + fu), q: fu, sec: 'Board follow-up', sub: '' }, 'fu', parentStamp);
-    setStatus('Follow-up ready. You have 90 seconds. Tap Start recording.', 'ok');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ai]'); if(b) aiAction(b.dataset.ai, b.dataset.p); });
   $('refreshBtn').onclick = refresh;
   $('list').onclick = e => { const b = e.target.closest('[data-play]'); if(b) openTake(b.dataset.play); };
   $('speeds').onclick = e => {
     const b = e.target.closest('button'); if(!b) return;
-    dEl().playbackRate = +b.dataset.speed;
-    [...$('speeds').children].forEach(c => c.classList.toggle('on', c === b));
+    dEl().playbackRate = +b.dataset.speed; [...$('speeds').children].forEach(c => c.classList.toggle('on', c === b));
   };
-  ['dVideo','dAudio'].forEach(id => { $(id).addEventListener('timeupdate', () => { $('dNoteT').textContent = fmt($(id).currentTime); }); });
+  ['dVideo','dAudio'].forEach(id => $(id).addEventListener('timeupdate', () => { $('dNoteT').textContent = fmt($(id).currentTime); }));
   $('dNoteAdd').onclick = async () => {
     const x = $('dNoteIn').value.trim(), m = state.detailMeta; if(!x || !m) return;
     m.notes = m.notes || []; m.notes.push({ t: Math.round(dEl().currentTime), x: x });
@@ -946,61 +708,28 @@ th{color:var(--mute);font-weight:500}
     const d = e.target.closest('[data-delnote]');
     if(d && state.detailMeta){ state.detailMeta.notes.splice(+d.dataset.delnote, 1); renderNotes(); await saveMeta(); }
   };
-  $('dFb').onclick = async () => {
-    const m = state.detailMeta, t = state.detail; if(!m || !m.transcript){ setStatus('No transcript saved for this take.', 'err', 'dStatus'); return; }
-    const text = await runFeedback(m.question, m.transcript, t.dur, $('dFbOut'), $('dStatus'));
-    if(text){ m.feedback = text; await saveMeta(); }
-  };
-  $('dRetry').onclick = () => {
-    const t = state.detail; if(!t) return;
-    const q = state.qs.find(x => x.id === t.qid);
-    const m = state.detailMeta;
-    const text = q ? q.q : (m && m.question) || t.q;
-    setCur(q ? q : { id: t.qid, q: text, sec: t.kind === 'fu' ? 'Board follow-up' : 'Custom', sub: '' }, t.kind === 'fu' ? 'fu' : 'main', '');
-    goTab('practice'); window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
   $('dDel').onclick = async () => {
     const t = state.detail; if(!t || !confirm('Delete this take and its details from Drive?')) return;
     try{
       await api(DRIVE + '/' + t.id, { method: 'DELETE' });
       const mid = state.metaIds[t.stamp]; if(mid) await api(DRIVE + '/' + mid, { method: 'DELETE' });
       show('detail', false); $('dVideo').removeAttribute('src'); $('dAudio').removeAttribute('src'); state.detail = null; refresh();
-    }catch(err){ setStatus('Could not delete: ' + err.message, 'err', 'dStatus'); }
+    }catch(err){ setStatus('Could not delete: ' + err.message, 'err', 'dAiMsg'); }
   };
-
-  // settings
-  $('gkey').value = store.get('ip_gkey') || ''; $('gmodel').value = store.get('ip_gmodel') || '';
-  $('goal').value = store.get('ip_goal') || '6'; $('remTime').value = store.get('ip_rem') || '20:00';
-  $('gsave').onclick = () => { store.set('ip_gkey', $('gkey').value.trim()); store.set('ip_gmodel', $('gmodel').value.trim()); setStatus('Saved in this browser.', 'ok', 'gStatus'); };
-  $('gtest').onclick = async () => {
-    store.set('ip_gkey', $('gkey').value.trim()); store.set('ip_gmodel', $('gmodel').value.trim());
-    setStatus('Testing…', '', 'gStatus');
-    try{ const t = await gemini('Reply with the single word: ready'); setStatus('Works. Reply: ' + clean(t).slice(0, 40), 'ok', 'gStatus'); }
-    catch(e){ setStatus(e.message === 'NOKEY' ? 'Paste a key first.' : 'Failed: ' + e.message, 'err', 'gStatus'); }
-  };
-  $('goal').onchange = () => { store.set('ip_goal', String(Math.max(1, +$('goal').value || 6))); renderAll(); };
+  $('goal').value = store.get('ip_goal') || '5'; $('remTime').value = store.get('ip_rem') || '20:00';
+  $('goal').onchange = () => { store.set('ip_goal', String(Math.max(1, +$('goal').value || 5))); renderAll(); };
   $('remTime').onchange = () => store.set('ip_rem', $('remTime').value);
   $('calBtn').onclick = () => {
-    const [hh, mm] = ($('remTime').value || '20:00').split(':').map(Number);
-    const s = new Date(); s.setHours(hh, mm, 0, 0); if(s < new Date()) s.setDate(s.getDate() + 1);
+    const hm = ($('remTime').value || '20:00').split(':').map(Number);
+    const s = new Date(); s.setHours(hm[0], hm[1], 0, 0); if(s < new Date()) s.setDate(s.getDate() + 1);
     const e = new Date(s.getTime() + 30 * 60000);
     const f = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '00';
-    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Asia/Kolkata';
-    const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Interview practice') +
-      '&details=' + encodeURIComponent('Record your answers. ' + location.href.split('#')[0]) +
-      '&dates=' + f(s) + '/' + f(e) + '&ctz=' + encodeURIComponent(tz) +
-      '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;UNTIL=20270110T180000Z');
-    window.open(url, '_blank', 'noopener');
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata';
+    window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Interview practice') + '&details=' + encodeURIComponent('Record your answers. ' + location.href.split('#')[0]) + '&dates=' + f(s) + '/' + f(e) + '&ctz=' + encodeURIComponent(tz) + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;UNTIL=20270110T180000Z'), '_blank', 'noopener');
   };
-  $('qFile').onchange = async () => { const f = $('qFile').files[0]; if(f){ $('qPaste').value = await f.text(); setStatus('File loaded. Tap Import.', '', 'qStatus'); } };
-  $('qImport').onclick = () => importQuestions($('qPaste').value);
 
   // ===================== BOOT =====================
-  route();
-  const cachedQ = store.get('ip_q');
-  if(cachedQ){ try{ const j = JSON.parse(cachedQ); if(j.items) state.qs = j.items; }catch(e){} }
-  if(!state.qs.length) state.qs = defaultQs();
-  renderQuestionUI(); renderChips();
+  route(); renderChips(); setCtl();
   waitForGoogle(() => {
     initTokenClient();
     if(store.get('ip_signed') && tokenClient) tokenClient.requestAccessToken({ prompt: '' });
